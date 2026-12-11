@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Nueu — Yehyun Seo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --u: calc(min(100vw, 1920px) / 1920); --bg:#111111; --ink:#f5f5f3; --ease:cubic-bezier(.16,1,.3,1); }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter","Pretendard",system-ui,sans-serif}
+  a{color:inherit;text-decoration:none}
+
+  .bar{
+    position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;
+    height:max(56px, calc(88 * var(--u)));padding:0 max(20px, calc(40 * var(--u)));
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+  }
+  .bar__logo{font-weight:600;font-size:max(20px, calc(32 * var(--u)));letter-spacing:-0.03em}
+  .bar__title{position:absolute;left:50%;transform:translateX(-50%);font-weight:500;font-size:max(13px, calc(18 * var(--u)));letter-spacing:-0.01em;opacity:.55;white-space:nowrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5em;height:max(36px, calc(46 * var(--u)));padding:0 max(14px, calc(20 * var(--u)));
+    border:1px solid color-mix(in srgb, var(--ink) 18%, transparent);border-radius:999px;
+    font-weight:500;font-size:max(13px, calc(17 * var(--u)));letter-spacing:-0.01em;white-space:nowrap;cursor:pointer;background:none;color:inherit;font-family:inherit;
+    transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
+  }
+  .btn:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  .case{display:flex;flex-direction:column;gap:calc(0 * var(--u));padding:calc(0 * var(--u));max-width:1920px;margin:0 auto}
+  .case img{display:block;width:100%;height:auto}
+
+  .end{
+    max-width:1920px;margin:0 auto;padding:max(64px, calc(140 * var(--u))) max(20px, calc(40 * var(--u))) max(28px, calc(40 * var(--u)));
+  }
+  .end__next{display:block;border-top:1px solid color-mix(in srgb, var(--ink) 14%, transparent);padding-top:max(20px, calc(28 * var(--u)))}
+  .end__next small{display:block;font-size:max(12px, calc(14 * var(--u)));opacity:.5;letter-spacing:.02em;text-transform:uppercase}
+  .end__next span{display:inline-block;margin-top:max(8px, calc(12 * var(--u)));font-weight:600;font-size:max(36px, calc(96 * var(--u)));letter-spacing:-0.04em;line-height:1;transition:transform .5s var(--ease)}
+  .end__next:hover span{transform:translateX(calc(16 * var(--u)))}
+  .end__btns{display:flex;justify-content:space-between;gap:12px;margin-top:max(48px, calc(96 * var(--u)))}
+
+  @media (max-width:640px){ .bar__title{display:none} }
+</style>
+</head>
+<body id="top">
+  <header class="bar">
+    <a class="bar__logo" href="../index.html" aria-label="YHNEE 홈">YHNEE</a>
+    <p class="bar__title">New Nueu · Typography · 2026</p>
+    <a class="btn js-back" href="../index.html#work">← 돌아가기</a>
+  </header>
+
+  <main class="case">
+      <img src="../images/work/nn-00.webp" width="1920" height="1208" alt="" loading="eager" decoding="async">
+      <img src="../images/work/nn-01.webp" width="1920" height="288" alt="" loading="eager" decoding="async">
+      <img src="../images/work/nn-02.webp" width="1920" height="767" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-03.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-04.webp" width="1920" height="1466" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-05.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-06.webp" width="1920" height="1140" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-07.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-08.webp" width="1920" height="1140" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-09.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-10.webp" width="1920" height="1140" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-11.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-12.webp" width="1920" height="1154" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-13.webp" width="1920" height="1412" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-14.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-15.webp" width="1920" height="1140" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-16.webp" width="1920" height="650" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-17.webp" width="1920" height="1140" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-18.webp" width="1920" height="1435" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-19.webp" width="1609" height="935" alt="" loading="lazy" decoding="async">
+      <img src="../images/work/nn-20.webp" width="1344" height="798" alt="" loading="lazy" decoding="async">
+  </main>
+
+  <footer class="end">
+    <a class="end__next" href="seoul-grand-park.html">
+      <small>Next project</small>
+      <span>Seoul Grand Park →</span>
+    </a>
+    <div class="end__btns">
+      <a class="btn js-back" href="../index.html#work">← 작업 목록으로 돌아가기</a>
+      <a class="btn" href="#top">↑ 맨 위로</a>
+    </div>
+  </footer>
+
+<script>
+  // Coming from the portfolio: step back so the visitor lands where they left off.
+  document.querySelectorAll('.js-back').forEach(a => a.addEventListener('click', e => {
+    try {
+      if (document.referrer && new URL(document.referrer).origin === location.origin &&
+          !/\/work\//.test(new URL(document.referrer).pathname) && history.length > 1) {
+        e.preventDefault(); history.back();
+      }
+    } catch (_) {}
+  }));
+</script>
+</body>
+</html>
