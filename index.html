@@ -180,6 +180,11 @@
   .totop img{width:100%;height:auto;transition:transform .5s var(--ease)}
   .totop:hover img{transform:translateY(-3px)}
 
+  /* Anchor jumps: land each section's first line just under the sticky header */
+  #work{scroll-margin-top:calc(-126 * var(--u))}
+  #about{scroll-margin-top:calc(-153 * var(--u))}
+  #contact{scroll-margin-top:calc(-268 * var(--u))}
+
   /* ---------- Reveal ---------- */
   .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
   .rv.in{opacity:1;transform:none}
@@ -241,6 +246,9 @@
     .fcol--contact{grid-column:2 / span 1}
     .fcol--social{grid-column:2 / span 1;padding-top:0}
     .footer__bar{margin-top:72px;padding-bottom:20px}
+    #work{scroll-margin-top:-18px}
+    #about{scroll-margin-top:-28px}
+    #contact{scroll-margin-top:-48px}
   }
 </style>
 </head>
