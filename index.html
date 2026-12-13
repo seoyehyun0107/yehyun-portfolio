@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yehyun Seo — Coming soon</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Yehyun Seo — UX/UI Designer. Coming soon.">
+<meta property="og:title" content="Yehyun Seo — Coming soon">
+<meta property="og:url" content="https://yehyunseo.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;background:#fff;color:#000}
+  body{
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;overflow:hidden;
+  }
+  .msg{
+    font-size:clamp(28px,2.6vw,52px);
+    font-weight:400;letter-spacing:-0.02em;line-height:1;
+    display:flex;align-items:baseline;white-space:pre;
+    opacity:0;animation:fadeIn 1.2s ease .2s forwards;
+  }
+  /* letters: a soft wave that travels left → right, forever */
+  .msg .ch{
+    display:inline-block;
+    animation:wave 3.2s cubic-bezier(.45,0,.55,1) infinite;
+    animation-delay:calc(var(--i) * 70ms);
+  }
+  /* trailing dots: blink in sequence, forever */
+  .msg .dot{
+    display:inline-block;
+    animation:dot 1.6s ease-in-out infinite;
+    animation-delay:calc(var(--d) * 200ms);
+  }
+  @keyframes wave{
+    0%,40%,100%{transform:translateY(0)}
+    20%{transform:translateY(-0.18em)}
+  }
+  @keyframes dot{
+    0%,100%{opacity:.15}
+    35%{opacity:1}
+  }
+  @keyframes fadeIn{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .msg,.msg .ch,.msg .dot{animation:none;opacity:1}
+  }
+</style>
+</head>
+<body>
+  <h1 class="msg" aria-label="coming soon"></h1>
+<script>
+  const el = document.querySelector('.msg');
+  const text = 'coming soon';
+  [...text].forEach((c, i) => {
+    const s = document.createElement('span');
+    s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i);
+    s.setAttribute('aria-hidden', 'true');
+    el.appendChild(s);
+  });
+  for (let d = 0; d < 2; d++) {
+    const s = document.createElement('span');
+    s.className = 'dot'; s.textContent = '.'; s.style.setProperty('--d', d);
+    s.setAttribute('aria-hidden', 'true');
+    el.appendChild(s);
+  }
+</script>
+</body>
+</html>
