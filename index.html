@@ -26,6 +26,8 @@
   /* Project previews: first image is the cover, remaining images play in DOM order. */
   .card-media > .preview-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; visibility:hidden; }
   .card-media > .preview-frame:first-child, .card-media > .preview-frame.is-current { visibility:visible; }
+  /* 재생 중에는 맨 아래 표지를 숨겨서, 위 이미지 가장자리로 표지가 하얗게 비쳐 보이는 선을 없앰 */
+  .card-media:has(> .is-current) > .preview-frame:first-child:not(.is-current) { visibility:hidden; }
   .card-media > .nn-cover { object-position:50% 37%; }
   .card-media > .nn-type { object-fit:contain; background:#000; filter:brightness(1.08) contrast(.82); }
   .card-media > .nn-print { bottom:auto; height:calc(100% + 3px); }
