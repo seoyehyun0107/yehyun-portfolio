@@ -1,77 +1,346 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yehyun Seo — Coming soon</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<script src="/favicon-anim.js" defer></script>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="Yehyun Seo — UX/UI Designer. Coming soon.">
-<meta property="og:title" content="Yehyun Seo — Coming soon">
-<meta property="og:url" content="https://yehyunseo.com/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" rel="stylesheet">
+<title>Seo Ye Hyun — UXUI Designer</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<link rel="stylesheet" href="css/style.css?v=hero-reel-3">
+<!-- 인트로: 처음 들어올 때 한 번만 (같은 탭에서 다시 오거나 #projects·#about 로 들어오면 건너뜀).
+     동작 줄이기 설정이면 끄고, 무슨 일이 있어도 8초 뒤엔 끈다 -->
+<script>
+  var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+  if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('is-intro');
+    setTimeout(function () { window.__introFinish ? window.__introFinish() : document.documentElement.classList.remove('is-intro'); }, 8000);
+  }
+</script>
+<script src="js/main.js?v=dots-2" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+<script src="js/philosophy/shape.js" defer></script>
+<script src="js/philosophy/dots.js" defer></script>
+<script src="js/philosophy/philosophy.js" defer></script>
+<script src="js/intro.js" defer></script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  html,body{height:100%;background:#fff;color:#000}
-  body{
-    display:flex;align-items:center;justify-content:center;
-    font-family:"Inter",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;overflow:hidden;
-  }
-  .msg{
-    font-size:clamp(28px,2.6vw,52px);
-    font-weight:400;letter-spacing:-0.02em;line-height:1;
-    display:flex;align-items:baseline;white-space:pre;
-    opacity:0;animation:fadeIn 1.2s ease .2s forwards;
-  }
-  /* letters: a soft wave that travels left → right, forever */
-  .msg .ch{
-    display:inline-block;
-    animation:wave 3.2s cubic-bezier(.45,0,.55,1) infinite;
-    animation-delay:calc(var(--i) * 70ms);
-  }
-  /* trailing dots: blink in sequence, forever */
-  .msg .dot{
-    display:inline-block;
-    animation:dot 1.6s ease-in-out infinite;
-    animation-delay:calc(var(--d) * 200ms);
-  }
-  @keyframes wave{
-    0%,40%,100%{transform:translateY(0)}
-    20%{transform:translateY(-0.18em)}
-  }
-  @keyframes dot{
-    0%,100%{opacity:.15}
-    35%{opacity:1}
-  }
-  @keyframes fadeIn{to{opacity:1}}
-  @media (prefers-reduced-motion:reduce){
-    .msg,.msg .ch,.msg .dot{animation:none;opacity:1}
-  }
+  /* Project previews: first image is the cover, remaining images play in DOM order. */
+  .card-media > .preview-frame { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none; visibility:hidden; }
+  .card-media > .preview-frame:first-child, .card-media > .preview-frame.is-current { visibility:visible; }
+  .card-media > .nn-cover { object-position:50% 37%; }
+  .card-media > .nn-type { object-fit:contain; background:#000; filter:brightness(1.08) contrast(.82); }
+  .card-media > .nn-print { bottom:auto; height:calc(100% + 3px); }
+  .card-media > .nn-mobile { background:#121212; }
 </style>
 </head>
 <body>
-  <h1 class="msg" aria-label="coming soon"></h1>
+
+<!-- ───────── Intro (js/intro.js) ───────── -->
+<div class="intro" data-intro aria-hidden="true"><canvas></canvas></div>
+
+<!-- ───────── Header ───────── -->
+<header class="site-header" data-header>
+  <a class="logo" href="#top" aria-label="홈으로">
+    <img class="logo-yh" src="assets/yh-dots.svg" alt="YH">
+  </a>
+  <nav class="nav">
+    <a href="#projects" class="link-roll"><span data-text="Projects">Projects</span></a>
+    <a href="#about" class="link-roll"><span data-text="About">About</span></a>
+    <a href="archive/" class="link-roll"><span data-text="Archive">Archive</span></a>
+  </nav>
+  <ul class="header-contact">
+    <li><span class="key">E</span><a href="mailto:yehyun0107@naver.com" class="link-roll"><span data-text="yehyun0107@naver.com">yehyun0107@naver.com</span></a></li>
+    <li><span class="key">L</span><a href="https://www.linkedin.com/in/%EC%98%88%ED%98%84-%EC%84%9C-749b79430/" target="_blank" rel="noopener" class="link-roll"><span data-text="Linkedin">Linkedin</span></a></li>
+  </ul>
+  <button class="theme-toggle" type="button" aria-label="라이트/다크 모드 전환" data-theme-toggle></button>
+</header>
+
+<main id="top">
+
+  <!-- ───────── Hero ───────── -->
+  <section class="hero">
+    <p class="hero-name reveal">서예현<br>UXUI Designer</p>
+    <div class="hero-media reveal" data-parallax>
+      <div class="ph hero-reel" aria-hidden="true">
+        <img class="is-current" src="projects/evone/cover.svg" alt="">
+        <img src="projects/new-nueu/assets/s14-c.jpg" alt="">
+      </div>
+    </div>
+    <h1 class="hero-title reveal" data-split>A new way to see, a better way to experience.</h1>
+    <p class="hero-desc reveal">안녕하세요, 익숙한 일상을 새로운 시선으로 바라보는 디자이너 서예현입니다. <strong>YHNEE</strong>는 제 이름인 예현(Ye Hyun)에서 시작되었으며, 새로운 시선과 탐구, 경험의 가치를 담고 있습니다. 일상 속 다양한 가능성을 발견하고 이를 사람들이 공감할 수 있는 더 나은 경험으로 만들어갑니다.</p>
+  </section>
+
+  <!-- ───────── Projects ───────── -->
+  <section class="projects" id="projects">
+    <ul class="filters" role="tablist" data-filters>
+      <li><button type="button" class="is-active" data-filter="all">All</button></li>
+      <li><button type="button" data-filter="app">App Design</button></li>
+      <li><button type="button" data-filter="web">Web Design</button></li>
+      <li><button type="button" data-filter="branding">Branding</button></li>
+    </ul>
+
+    <div class="grid" data-grid>
+      <a class="card reveal" href="projects/evone/" data-cat="app">
+        <div class="card-media" aria-hidden="true">
+          <img class="preview-frame" src="projects/evone/cover.svg" alt="" loading="lazy">
+          <img class="preview-frame" src="projects/evone/assets/13.webp" alt="" loading="lazy">
+          <img class="preview-frame" src="projects/evone/assets/11.webp" alt="" loading="lazy">
+          <img class="preview-frame" src="projects/evone/assets/31.webp" alt="" loading="lazy">
+        </div>
+        <p class="card-title">evone · 2026</p>
+        <p class="card-desc">Control laundry, vacuuming, and dishwashing in one app.</p>
+        <ul class="tags"><li>APP DESIGN</li><li>INTERACTION</li></ul>
+      </a>
+      <a class="card reveal" href="projects/new-nueu/" data-cat="web">
+        <div class="card-media" aria-hidden="true">
+          <img class="preview-frame nn-cover" src="assets/new-nueu-bag.png" alt="" loading="lazy">
+          <img class="preview-frame nn-type" src="projects/new-nueu/sections/s07.svg" alt="" loading="lazy">
+          <img class="preview-frame nn-mobile" src="projects/new-nueu/sections/s12.svg" alt="" loading="lazy">
+          <img class="preview-frame nn-print" src="projects/new-nueu/assets/s14-c.jpg" alt="" loading="lazy">
+        </div>
+        <p class="card-title">New Nueu · 2026</p>
+        <p class="card-desc">A typography project exploring the forms of Latin letters.</p>
+        <ul class="tags"><li>TYPOGRAPHY</li><li>WEB DESIGN</li></ul>
+      </a>
+      <article class="card reveal" data-cat="branding">
+        <div class="card-media" aria-hidden="true">
+          <img class="preview-frame" src="assets/best-for-bestie-cover.webp" alt="" loading="lazy">
+        </div>
+        <p class="card-title">Best for Bestie</p>
+        <p class="card-desc">Coming soon</p>
+      </article>
+      <article class="card reveal" data-cat="branding web">
+        <div class="card-media" aria-hidden="true">
+          <img class="preview-frame" src="assets/lets-sync-cover.webp" alt="" loading="lazy">
+        </div>
+        <p class="card-title">Let’s Sync!</p>
+        <p class="card-desc">Coming soon</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ───────── About ───────── -->
+  <section class="about" id="about">
+    <div class="acc is-open" data-acc>
+      <button class="acc-head" type="button" aria-expanded="true">
+        <span class="acc-label">About me</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner about-text">
+          <h3 class="about-lead reveal">I’m Ye Hyun, a designer who finds new possibilities in the everyday.</h3>
+          <p class="reveal">어린 시절 필리핀에서 8년간 생활하며 다양한 문화와 사고방식을 접했습니다. 낯선 환경에서 새로운 것을 발견하고 서로 다른 관점을 이해하는 과정은 지금의 저를 만들어준 경험입니다. 새로운 것에 대한 호기심을 바탕으로 일상을 관찰하고, 발견한 아이디어를 디자인으로 풀어냅니다. 다양한 분야의 경계를 넘나들며 사람들의 일상에 자연스럽게 스며드는 디자인을 만들어가고 싶습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Design Philosophy — 2D 도트 모션 아코디언 (js/philosophy/dots.js) -->
+    <div class="acc philo is-open" data-acc data-philo>
+      <button class="acc-head" type="button" aria-expanded="true">
+        <span class="acc-label">YHNEE</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+      <div class="philo-intro">
+        <h3 class="about-lead">What is YHNEE?</h3>
+        <p>YHNEE는 예현(Ye Hyun)의 이니셜 YH에 세 가지 디자인 가치를 더한 이름입니다. 새로운 시선으로 바라보고, 다양한 가능성을 탐구하며, 의미 있는 경험을 만들어가는 저의 디자인 태도를 담았습니다.</p>
+      </div>
+      <div class="philo-list">
+        <div class="pitem" data-philo-item="perspective">
+          <button class="pitem-head" type="button" aria-expanded="false">
+            <span class="pitem-num">01</span><span class="pitem-title">New Perspective</span><span class="pitem-icon" aria-label="열기/닫기"></span>
+          </button>
+          <div class="pitem-body"><div class="pitem-inner">
+            <div class="pitem-stage"><canvas aria-label="New Perspective 도트 모션 — 원형 영역이 좌우로 움직이며 점이 크고 밝아짐"></canvas></div>
+            <div class="pitem-text">
+              <p>익숙한 일상도 바라보는 관점에 따라 다르게 보입니다. 당연하게 여겼던 것들을 새로운 시선으로 바라보며 디자인의 가능성을 발견합니다.</p>
+              <ul class="pitem-tags"><li>Observation</li><li>Perspective</li></ul>
+            </div>
+          </div></div>
+        </div>
+        <div class="pitem" data-philo-item="exploration">
+          <button class="pitem-head" type="button" aria-expanded="false">
+            <span class="pitem-num">02</span><span class="pitem-title">Exploration</span><span class="pitem-icon" aria-label="열기/닫기"></span>
+          </button>
+          <div class="pitem-body"><div class="pitem-inner">
+            <div class="pitem-stage"><canvas aria-label="Exploration 도트 모션 — 도트 그리드가 물결처럼 위아래로 움직임"></canvas></div>
+            <div class="pitem-text">
+              <p>하나의 방식에 머무르지 않고 다양한 시도와 실험을 이어갑니다. 새로운 표현과 방법을 탐구하며 디자인의 가능성을 넓혀갑니다.</p>
+              <ul class="pitem-tags"><li>Curiosity</li><li>Experiment</li></ul>
+            </div>
+          </div></div>
+        </div>
+        <div class="pitem" data-philo-item="experience">
+          <button class="pitem-head" type="button" aria-expanded="false">
+            <span class="pitem-num">03</span><span class="pitem-title">Experience</span><span class="pitem-icon" aria-label="열기/닫기"></span>
+          </button>
+          <div class="pitem-body"><div class="pitem-inner">
+            <div class="pitem-stage"><canvas aria-label="Experience 도트 모션 — 점들이 차례로 밝아지며 YHNEE 완성"></canvas></div>
+            <div class="pitem-text">
+              <p>다양한 경험과 탐구에서 얻은 발견을 디자인으로 연결합니다. 시각적인 아름다움을 넘어 사람들에게 의미 있는 경험을 만들어갑니다.</p>
+              <ul class="pitem-tags"><li>Connection</li><li>Experience</li></ul>
+            </div>
+          </div></div>
+        </div>
+      </div>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <button class="acc-head" type="button" aria-expanded="false">
+        <span class="acc-label">Education</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner acc-list">
+        <ul><li><span>2025–2027</span><span>계원예술대학교 디지털미디어디자인학과 (졸업 예정)</span></li></ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <button class="acc-head" type="button" aria-expanded="false">
+        <span class="acc-label">Experience</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner acc-list">
+        <ul><li><span>2026</span><span>졸업준비위원회 브랜딩팀</span></li><li><span>2026</span><span>계원예술대학교 현장실습 공식 SNS 카드뉴스 및 릴스 제작</span></li><li><span>2026</span><span>IT 연합동아리 TAVE</span></li><li><span>2026</span><span>학과 선후배 멘토링 멘토</span></li><li><span>2026</span><span>계원예술대학교 RISE 사업 도식화 디자인</span></li><li><span>2026</span><span>계원예술대학교 도서관 근로</span></li><li><span>2025</span><span>학과 기획동아리 부회장</span></li><li><span>2026</span><span>3학기 학과 부과대 활동</span></li></ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <button class="acc-head" type="button" aria-expanded="false">
+        <span class="acc-label">Awards</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner acc-list">
+        <ul><li><span>2026</span><span>계원예술대학교 졸업전시 학과 최우수작 선정</span></li><li><span>2026</span><span>계원예술대학교 졸업전시 공로상</span></li><li><span>2026</span><span>학과 연합 PT 3D 모션그래픽스 우수작 선정</span></li><li><span>2025</span><span>학과 연합 PT 실감형 3D 디자인 우수작 선정</span></li><li><span>2025</span><span>학과 연합 PT 영상기초 우수작 선정</span></li><li><span>2025</span><span>학과 연합 PT 디자인기초 우수작 선정</span></li></ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <button class="acc-head" type="button" aria-expanded="false">
+        <span class="acc-label">Certifications</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner acc-list">
+        <ul><li><span>2026</span><span>GTQ 그래픽기술자격 Photoshop 1급</span></li><li><span>2025</span><span>운전면허 1종</span></li></ul>
+      </div></div>
+    </div>
+
+    <div class="acc" data-acc>
+      <button class="acc-head" type="button" aria-expanded="false">
+        <span class="acc-label">Tools</span><span class="acc-icon" aria-hidden="true"></span>
+      </button>
+      <div class="acc-body"><div class="acc-inner acc-list">
+        <ul><li><span>Design</span><span>Figma, Illustrator, Photoshop, Procreate</span></li><li><span>Motion</span><span>After Effects, Premiere Pro</span></li><li><span>3D</span><span>Blender, Unity</span></li><li><span>AI</span><span>ChatGPT, Claude, Midjourney, Dreamina, Adobe Firefly, Higgsfield</span></li><li><span>Web</span><span>HTML, CSS</span></li></ul>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ───────── Contact ───────── -->
+  <section class="contact" id="contact">
+    <p class="contact-label">Contact</p>
+    <div class="contact-col">
+      <p class="muted">Email</p>
+      <p class="muted sub">General Inquiries</p>
+      <a class="big-link" href="tel:+821082891068">+82 10. 8289. 1068</a>
+      <p class="muted sub">Job Applications</p>
+      <a class="big-link" href="mailto:yehyun0107@naver.com">yehyun0107@naver.com</a>
+    </div>
+    <div class="contact-col">
+      <p class="muted">Platforms</p>
+      <a class="big-link arrow" href="https://www.instagram.com/ye_hnee/" target="_blank" rel="noopener">Instagram</a>
+      <a class="big-link arrow" href="https://www.linkedin.com/in/%EC%98%88%ED%98%84-%EC%84%9C-749b79430/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <div class="contact-col">
+      <p class="muted">Press &amp; Features</p>
+      <a class="big-link arrow" href="#">Resume</a>
+      <a class="big-link arrow" href="#">Cover letter</a>
+      <a class="big-link arrow" href="#">PDF</a>
+    </div>
+  </section>
+
+  <!-- ───────── Wordmark ───────── -->
+  <div class="wordmark" data-wordmark aria-label="YHNEE"></div>
+</main>
+
+<!-- ───────── Footer ───────── -->
+<footer class="site-footer">
+  <span>© YHNEE — 2026</span>
+  <span>UXUI Designer Ye Hyun Seo</span>
+  <a href="#top" class="link-roll"><span data-text="Scroll up">Scroll up</span></a>
+</footer>
+
 <script>
-  const el = document.querySelector('.msg');
-  const text = 'coming soon';
-  [...text].forEach((c, i) => {
-    const s = document.createElement('span');
-    s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', i);
-    s.setAttribute('aria-hidden', 'true');
-    el.appendChild(s);
+(() => {
+  const frameMs = 550;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.card-media').forEach(media => {
+    const frames = [...media.querySelectorAll(':scope > .preview-frame')];
+    if (frames.length < 2) return;
+    const card = media.closest('.card');
+    let timer, current = 0;
+    function advance() {
+      for (let i = 1; i <= frames.length; i++) {
+        const next = (current + i) % frames.length;
+        if (!frames[next].naturalWidth) continue;
+        frames[current].classList.remove('is-current');
+        frames[next].classList.add('is-current');
+        current = next;
+        break;
+      }
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+      frames[current].classList.remove('is-current');
+      current = 0;
+    }
+    function play() {
+      if (timer || reduced.matches || document.hidden) return;
+      advance();
+      timer = setInterval(advance, frameMs);
+    }
+    media.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') play(); });
+    media.addEventListener('pointerleave', stop);
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) play(); });
+    card.addEventListener('blur', stop);
+    reduced.addEventListener('change', stop);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else if (media.matches(':hover') || card.matches(':focus-visible')) play();
+    });
   });
-  for (let d = 0; d < 2; d++) {
-    const s = document.createElement('span');
-    s.className = 'dot'; s.textContent = '.'; s.style.setProperty('--d', d);
-    s.setAttribute('aria-hidden', 'true');
-    el.appendChild(s);
+})();
+</script>
+<script>
+(() => {
+  const reel = document.querySelector('.hero-reel');
+  const frames = [...reel.children];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0, timer, visible = false;
+
+  function show(index) {
+    frames[current].classList.remove('is-current');
+    current = index;
+    frames[current].classList.add('is-current');
   }
+
+  function advance() {
+    const index = (current + 1) % frames.length;
+    show(index);
+    timer = setTimeout(advance, 1050);
+  }
+
+  function sync() {
+    clearTimeout(timer);
+    if (visible && !document.hidden && !reducedMotion.matches) {
+      timer = setTimeout(advance, 1050);
+    } else if (reducedMotion.matches) {
+      show(0);
+
+    }
+  }
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(reel);
+  reducedMotion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+})();
 </script>
 </body>
 </html>

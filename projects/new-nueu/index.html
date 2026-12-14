@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>New Nueu — Ye Hyun Seo</title>
+<meta name="description" content="Helvetica Neue를 다시 그려 본 타이포그래피 프로젝트, New Nueu.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+/* Helvetica Neue — Mac에 깔린 서체를 굵기별로 정확히 연결 (다른 기기는 Helvetica/Arial로 대체) */
+@font-face{font-family:NNHN;src:local("HelveticaNeue-UltraLight"),local("Helvetica Neue UltraLight");font-weight:100}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-UltraLightItalic"),local("Helvetica Neue UltraLight Italic");font-weight:100;font-style:italic}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-Thin"),local("Helvetica Neue Thin");font-weight:200}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-ThinItalic"),local("Helvetica Neue Thin Italic");font-weight:200;font-style:italic}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-Light"),local("Helvetica Neue Light");font-weight:300}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-LightItalic"),local("Helvetica Neue Light Italic");font-weight:300;font-style:italic}
+@font-face{font-family:NNHN;src:local("HelveticaNeue"),local("Helvetica Neue");font-weight:400}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-Italic"),local("Helvetica Neue Italic");font-weight:400;font-style:italic}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-Medium"),local("Helvetica Neue Medium");font-weight:500}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-MediumItalic"),local("Helvetica Neue Medium Italic");font-weight:500;font-style:italic}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-Bold"),local("Helvetica Neue Bold");font-weight:700}
+@font-face{font-family:NNHN;src:local("HelveticaNeue-BoldItalic"),local("Helvetica Neue Bold Italic");font-weight:700;font-style:italic}
+
+:root{--u:calc(100vw / 1920);--ease-out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0B0B0B}
+body{font-family:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* 헤더 — 메인·아카이브와 같은 모양 */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(100*var(--u));mix-blend-mode:difference;color:#fff;
+  font-family:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:calc(18*var(--u));line-height:1.55;transition:transform .5s var(--ease-out)}
+.site-header.is-hidden{transform:translateY(-110%)}
+.site-header a{color:inherit;text-decoration:none}
+.site-header ul{list-style:none;margin:0;padding:0}
+.hd-logo{position:absolute;left:calc(32*var(--u));top:calc(33*var(--u));width:calc(108*var(--u));height:calc(54*var(--u))}
+.hd-logo img{width:100%;height:100%;display:block}
+.hd-nav{position:absolute;left:calc(340*var(--u));top:calc(31*var(--u));display:flex;flex-direction:column;line-height:calc(28*var(--u))}
+.header-contact{position:absolute;left:calc(966*var(--u));top:calc(35*var(--u));line-height:calc(27*var(--u))}
+.header-contact li{display:flex;gap:calc(8*var(--u))}
+.link-roll{display:inline-block;overflow:hidden;vertical-align:top}
+.link-roll span{display:inline-block;position:relative;transition:transform .45s var(--ease-out)}
+.link-roll span::after{content:attr(data-text);position:absolute;left:0;top:100%}
+.link-roll:hover span{transform:translateY(-100%)}
+
+/* ── 본문: Figma 시안(1920 기준) 좌표를 화면 폭에 맞춰 그대로 배치 ── */
+.case{display:block}
+.sec{position:relative;overflow:hidden;height:calc(var(--sh)*var(--u))}
+.a{position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));margin:0;white-space:nowrap}
+.w{width:calc(var(--w)*var(--u));white-space:normal}
+.box{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.t{font-size:calc(var(--fs)*var(--u));line-height:calc(var(--lh)*var(--u));letter-spacing:calc(var(--ls,0)*var(--u));font-weight:400}
+.ko{word-break:keep-all}
+.f-hn{font-family:NNHN,'Helvetica Neue',Helvetica,Arial,sans-serif}
+.f-fr{font-weight:500}
+.f-hv{font-family:Helvetica,Arial,sans-serif}
+.w5{font-weight:500}.w6{font-weight:600}.w7{font-weight:700}.w9{font-weight:900}
+.box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card{border-radius:calc(10*var(--u));overflow:hidden}
+
+/* 기호: + 와 스위스 십자 */
+.plus,.cross{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.plus i,.cross i{position:absolute;background:#f7f7f5}
+.cross i{background:#fff}
+.red{background:#E63323;overflow:hidden}
+
+/* 문자 세트 칸 */
+.cell{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));padding:0;background:#fff;border:1px solid #ddd;color:#333;
+  font-family:NNHN,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:calc(var(--fs)*var(--u));line-height:calc(var(--lh)*var(--u));
+  display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
+.cell.on{background:#333;color:#fff}
+.wline svg{display:block;width:100%;height:100%;transform:rotate(180deg)}
+.agrid svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.agrid .grid{overflow:hidden}
+
+/* 모바일 화면 */
+.phones{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));transform:scale(.68);transform-origin:0 0}
+.phone{width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.phone .fl{position:absolute;inset:0;background:#2a2a2a;border-radius:calc(78*var(--u));overflow:hidden}
+.phone .scr{position:absolute;left:calc(9*var(--u));top:calc(9*var(--u));width:calc(494*var(--u));height:calc(1025*var(--u));background:#ededed;border-radius:calc(70*var(--u));overflow:hidden}
+.ph{overflow:hidden}
+.ph img[style]{inset:auto;position:absolute;left:0;width:100%}
+
+.case-foot{display:flex;justify-content:space-between;align-items:center;padding:calc(80*var(--u)) calc(32*var(--u));
+  color:#F2EFE6;font-family:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;font-size:calc(18*var(--u))}
+.case-foot a{color:inherit;text-decoration:none}
+
+@media (max-width:900px){
+  .site-header{font-size:15px;height:100px}
+  .header-contact{display:none}
+  .hd-nav{left:80px;top:30px;line-height:24px}
+  .hd-logo{left:20px;top:31px;width:52px;height:26px}
+  .case-foot{padding:48px 20px;font-size:15px}
+}
+</style>
+<link rel="stylesheet" href="motion.css">
+<style>
+.alps img{filter:grayscale(1)}
+.bigR.pop{animation:letterFade .22s ease-out}
+@keyframes letterFade{from{opacity:.65}}
+.mo .aout path:nth-of-type(n+3){transition:opacity .55s ease 1.1s}
+.mo .sec:not(.in) .aout path:nth-of-type(n+3){opacity:0}
+.phone .fl{animation:none}
+</style>
+<link rel="stylesheet" href="../../css/project-back.css">
+</head>
+<body>
+<header class="site-header" data-header>
+  <a class="hd-logo" href="../../" aria-label="홈으로"><img src="../../assets/yh-dots.svg" alt="YH"></a>
+  <nav class="hd-nav">
+    <a href="../../#projects" class="link-roll"><span data-text="Projects">Projects</span></a>
+    <a href="../../#about" class="link-roll"><span data-text="About">About</span></a>
+    <a href="../../archive/" class="link-roll"><span data-text="Archive">Archive</span></a>
+  </nav>
+  <ul class="header-contact">
+    <li><span>E</span><a href="mailto:yehyun0107@naver.com" class="link-roll"><span data-text="yehyun0107@naver.com">yehyun0107@naver.com</span></a></li>
+    <li><span>L</span><a href="https://www.linkedin.com/in/%EC%98%88%ED%98%84-%EC%84%9C-749b79430/" target="_blank" rel="noopener" class="link-roll"><span data-text="Linkedin">Linkedin</span></a></li>
+  </ul>
+</header>
+<a class="project-back" href="../../#projects" aria-label="프로젝트 목록으로 돌아가기">← Back</a>
+
+<main class="case" aria-label="New Nueu 프로젝트">
+<section class="sec " data-s="s01" style="--sh:1208;background:#121212" aria-label="A(+)NEW NEUE">
+<h1 class="vh">New Nueu</h1>
+<p class="a t f-hn w5" style="--x:66;--y:262;--fs:342.241;--lh:342.241;--ls:-13.69;color:#f7f7f5" data-split data-d="0">A(</p>
+<p class="a t f-hn w5" style="--x:1014.21;--y:262;--fs:342.241;--lh:342.241;--ls:-13.69;color:#f7f7f5" data-split data-d=".12">)NEW</p>
+<p class="a t f-hn w5" style="--x:66;--y:604;--fs:342.241;--lh:342.241;--ls:-13.69;color:#f7f7f5" data-split data-d=".3">NEUE</p>
+<div class="a plus tick" style="--x:639;--y:352.92;--w:159;--h:159" data-rv="spin" data-d=".5" aria-hidden="true"><i style="left:0;top:39.4%;width:100%;height:21.95%"></i><i style="left:39.02%;top:0;width:21.95%;height:100%"></i></div>
+</section>
+
+<section class="sec " data-s="s02" style="--sh:288;background:#111111" aria-label="Typography · Visual Communication">
+<p class="a t f-za" style="--x:195;--y:42;--fs:16.4;--lh:22.14;--ls:-0.33;color:rgba(255,255,255,.5)" data-tw>TYPOGRAPHY · VISUAL COMMUNICATION</p>
+<h2 class="a t f-za" style="--x:195;--y:83;--fs:37.49;--lh:46.86;--ls:-1.5;color:#fff" data-split data-d=".25">NEW NUEU</h2>
+</section>
+
+<section class="sec " data-s="s03" style="--sh:767;background:#111111" aria-label="프로젝트 개요">
+<div class="a box " style="--x:203.33;--y:120;--w:593.333;--h:1;background:#2e2e2e" data-rv="lineX" data-d="0.00"></div>
+<p class="a t f-in" style="--x:203.33;--y:145;--fs:13;--lh:17;--ls:0.26;color:#6f6f6f" data-tw data-d="0.20">REFERENCE</p>
+<p class="a t f-in w" style="--x:356.67;--y:143;--fs:16;--lh:21;--w:440;color:#f2f2f2" data-rv="up" data-d="0.30">Helvetica Neue</p>
+<div class="a box " style="--x:203.33;--y:187;--w:593.333;--h:1;background:#2e2e2e" data-rv="lineX" data-d="0.08"></div>
+<p class="a t f-in" style="--x:203.33;--y:212;--fs:13;--lh:17;--ls:0.26;color:#6f6f6f" data-tw data-d="0.28">CATEGORY</p>
+<p class="a t f-in w" style="--x:356.67;--y:210;--fs:16;--lh:21;--w:440;color:#f2f2f2" data-rv="up" data-d="0.38">Typography Study</p>
+<div class="a box " style="--x:203.33;--y:254;--w:593.333;--h:1;background:#2e2e2e" data-rv="lineX" data-d="0.16"></div>
+<p class="a t f-in" style="--x:203.33;--y:279;--fs:13;--lh:17;--ls:0.26;color:#6f6f6f" data-tw data-d="0.36">OUTPUTS</p>
+<p class="a t f-in w" style="--x:356.67;--y:277;--fs:16;--lh:21;--w:440;color:#f2f2f2" data-rv="up" data-d="0.46">Type Specimens, Mobile Web, Print Mockups</p>
+<div class="a box " style="--x:203.33;--y:321;--w:593.333;--h:1;background:#2e2e2e" data-rv="lineX" data-d="0.24"></div>
+<p class="a t f-in" style="--x:203.33;--y:346;--fs:13;--lh:17;--ls:0.26;color:#6f6f6f" data-tw data-d="0.44">SCOPE</p>
+<p class="a t f-in w" style="--x:356.67;--y:344;--fs:16;--lh:21;--w:440;color:#f2f2f2" data-rv="up" data-d="0.54">Letterform Tracing, Construction Grids, Weight &amp; Spacing Studies, Editorial Layout</p>
+<div class="a box " style="--x:203.33;--y:430;--w:593.333;--h:1;background:#2e2e2e" data-rv="lineX" data-d="0.32"></div>
+<p class="a t f-in" style="--x:203.33;--y:455;--fs:13;--lh:17;--ls:0.26;color:#6f6f6f" data-tw data-d="0.52">YEAR</p>
+<p class="a t f-in w" style="--x:356.67;--y:453;--fs:16;--lh:21;--w:440;color:#f2f2f2" data-rv="up" data-d="0.62">2026</p>
+<p class="a t f-in w" style="--x:1123.33;--y:120;--fs:16;--lh:22;--w:593.333;color:#f2f2f2" data-lines>New Nueu is a visual study of Helvetica Neue. I traced its letterforms and compared their proportions, weights, and spacing, then applied those observations to mobile screens and print.<br><br>The title pairs the English “New” with “Nueu,” a variation on “Neue.” The altered spelling reflects the project’s approach: keeping the source recognizable while finding new ways to arrange and use it.</p>
+<p class="a t f-kr ko w" style="--x:1123.33;--y:390;--fs:14;--lh:23;--w:593.333;color:#e6e6e6" data-lines data-d=".2">New Nueu는 헬베티카 노이에를 관찰하고, 그 특징을 화면과 인쇄물에 적용한 타이포그래피 프로젝트입니다. 글자를 따라 그리며 비례와 획의 굵기, 글자 사이의 간격을 비교했습니다.<br><br>이름은 영어 ‘New’와 ‘Neue’의 철자를 변형한 ‘Nueu’를 조합했습니다. 원래 이름의 인상을 남기면서 철자에 변화를 준 것처럼, 익숙한 서체도 새로운 구성으로 다르게 보여주고 싶었습니다.</p>
+</section>
+
+<section class="sec " data-s="s04" style="--sh:1080;background:#151515" aria-label="Helvetica Neue 숫자 스페시먼과 Construction Grid/Concept">
+<div class="a box page" style="--x:51;--y:40;--w:899;--h:996;background:#f7f7f5"></div>
+<div class="a box page" style="--x:970;--y:40;--w:900;--h:996;background:#f7f7f5"></div>
+<p class="a t f-in" style="--x:90;--y:60;--fs:13;--lh:13;color:#111" data-tw data-d=".5">Linotype</p>
+<p class="a t f-in" style="--x:350;--y:60;--fs:13;--lh:13;color:#111" data-tw data-d=".5">Helvetica Neue</p>
+<p class="a t f-in" style="--x:610;--y:60;--fs:13;--lh:13;color:#111" data-tw data-d=".5">All Weights</p>
+<p class="a t f-in" style="--x:909;--y:60;--fs:13;--lh:13;color:#111" data-tw data-d=".5">75</p>
+<p class="a t f-in" style="--x:90;--y:100;--fs:13;--lh:13;color:#111" data-tw data-d=".5">(Lining Figures)</p>
+<p class="a t f-in" style="--x:510;--y:100;--fs:13;--lh:13;color:#111" data-tw data-d=".5">55 Roman</p>
+<p class="a t f-in" style="--x:90;--y:815;--fs:13;--lh:13;color:#111" data-tw data-d=".5">(Lining Figures)</p>
+<p class="a t f-in" style="--x:510;--y:815;--fs:13;--lh:13;color:#111" data-tw data-d=".5">65 Medium</p>
+<div class="a box " style="--x:90;--y:90;--w:835;--h:1;background:#111" data-rv="lineX" data-d=".45"></div>
+<div class="a box " style="--x:90;--y:807;--w:835;--h:1;background:#111" data-rv="lineX" data-d=".6"></div>
+<p class="a t f-in w5 w" style="--x:80;--y:140;--fs:330;--lh:300;--ls:-19.8;--w:840;color:#111" data-split data-d=".4"><span class="ln1" data-count="2">2</span><br><span data-count="1983">1983</span></p>
+<p class="a t f-in w5" style="--x:497;--y:140;--fs:330;--lh:300;--ls:-19.8;color:#111" data-split data-d=".5"><span data-count="34">34</span></p>
+<p class="a t f-in w" style="--x:90;--y:839;--fs:15;--lh:19;--w:835;color:#111" data-lines data-d=".7">Helvetica Neue was released in 1983 by D. Stempel AG, a subsidiary of Linotype. It is a reworking of Helvetica, the typeface designed by Max Miedinger and Eduard Hoffmann in 1957 as Neue Haas Grotesk. The redesign unified heights and widths across the family and introduced a numbering system, borrowed from Univers, to identify each weight and width. Numerals were redrawn for clarity, the cap height was adjusted, spacing was made more generous, and punctuation was enlarged for better legibility at small sizes. Today, Helvetica Neue remains one of the most widely used typefaces in signage, corporate identity, editorial design and digital interfaces.</p>
+<p class="a t f-in w5" style="--x:1000;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">Helvetica Neue</p>
+<p class="a t f-in w5" style="--x:1216;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">Construction</p>
+<p class="a t f-in w5" style="--x:1829;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">26</p>
+<p class="a t f-in w6" style="--x:992;--y:90;--fs:124;--lh:120;--ls:-4.96;color:#1a1a1a" data-split data-d=".7">Construction<br>Grid/Concept</p>
+</section>
+
+<section class="sec " data-s="s05" style="--sh:1466;background:#0b0b0b" aria-label="We redrew a sans font and made it Helvetica Neue">
+<p class="a t f-hn" style="--x:53;--y:141;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.00">We</p>
+<p class="a t f-hn" style="--x:668.77;--y:141;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.07">redrew</p>
+<p class="a t f-hn" style="--x:53;--y:384.07;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.14">a sans</p>
+<p class="a t f-hn" style="--x:1421.74;--y:384.07;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.21">font</p>
+<p class="a t f-hn" style="--x:582.35;--y:618.5;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.28">and <span class="f-hv">made</span></p>
+<p class="a t f-hn" style="--x:53;--y:848.6;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.35">it</p>
+<p class="a t f-hn" style="--x:437.26;--y:848.6;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.42">Helvetica</p>
+<p class="a t f-hn" style="--x:53;--y:1077.63;--fs:248.469;--lh:248.469;--ls:-7.454;color:#e8e6d8" data-split data-d="0.49">Neue</p>
+<p class="a t pct f-hn w7" style="--x:483.03;--y:205;--fs:149.791;--lh:149.791;color:#f4f4ef">%</p>
+<p class="a t hash f-hn w7" style="--x:287.03;--y:913;--fs:149.791;--lh:149.791;color:#f4f4ef">#</p>
+<div class="a box alps" style="--x:110.03;--y:661;--w:378;--h:181" data-rv="wipeL" data-d=".35"><img src="assets/s05-img-b.jpg" alt="흑백 알프스 산맥" loading="lazy"></div>
+<div class="a box red" role="img" aria-label="스위스 국기" style="--x:798.03;--y:437;--w:564;--h:181" data-rv="wipeB" data-d=".2"><div class="a cross" style="--x:202.97;--y:11;--w:159;--h:159" aria-hidden="true"><i style="left:0;top:39.4%;width:100%;height:21.95%"></i><i style="left:39.02%;top:0;width:21.95%;height:100%"></i></div></div>
+<div class="a box vline" style="--x:1574;--y:866;--w:2.161;--h:189.053;background:#f4f4ef" data-rv="lineY" data-d=".5"><b class="dot"></b></div>
+<div class="a box vline" style="--x:960;--y:1095;--w:2.161;--h:189.053;background:#f4f4ef" data-rv="lineY" data-d=".7"><b class="dot" style="--td:1.3s"></b></div>
+<p class="a t f-rm" style="--x:1590.2;--y:1018.32;--fs:23.767;--lh:30.248;color:#f4f4ef" data-tw data-d=".8">Original typeface<br>Helvetica</p>
+<p class="a t f-rm" style="--x:976.2;--y:1247.32;--fs:23.767;--lh:30.248;color:#f4f4ef" data-tw data-d="1">Reworked typeface<br>Helvetica Neue</p>
+</section>
+
+<section class="sec " data-s="s06" style="--sh:650;background:#121212" aria-label="Anatomy &amp; Character Set">
+<h2 class="a t f-in ttl" style="--x:203.33;--y:149.96;--fs:25.659;--lh:32.074;color:#f2f2f2" data-tw>Anatomy &amp; Character Set</h2>
+<p class="a t f-in w" style="--x:970;--y:150;--fs:17;--lh:25;--w:440;color:#f2f2f2" data-lines>The letter R brings straight, curved, and diagonal strokes into one form. I used it to mark the key height guides, then laid out uppercase, lowercase, numerals, and symbols side by side.</p>
+<p class="a t f-kr ko w" style="--x:1429;--y:150;--fs:15.034;--lh:26.059;--w:441;color:#e6e6e6" data-lines data-d=".15">직선과 곡선, 사선이 함께 들어가는 ‘R’을 확대해 형태를 살펴봤습니다. 높이 기준선을 표시한 뒤 대문자와 소문자, 숫자와 기호를 펼쳐 놓고 각 글자의 비례를 비교했습니다.</p>
+</section>
+
+<section class="sec " data-s="s07" style="--sh:1140;background:#000" aria-label="R 글자 해부도와 대문자·소문자·숫자 문자 세트">
+<div class="a box card" style="--x:40;--y:30;--w:910;--h:1080;background:#f9f9f9" data-rv="up">
+<p class="a t f-ar" style="--x:38;--y:188.6;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d="0.30">Ascender</p>
+<div class="a box metric" style="--x:137;--y:201.6;--w:773;--h:1;background:#dcdcdc" data-rv="lineX" data-d="0.25"></div>
+<p class="a t f-ar" style="--x:38;--y:235.4;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d="0.40">Cap height</p>
+<div class="a box metric" style="--x:149;--y:248.4;--w:761;--h:1;background:#dcdcdc" data-rv="lineX" data-d="0.35"></div>
+<p class="a t f-ar" style="--x:38;--y:372.2;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d="0.50">X-height</p>
+<div class="a box metric" style="--x:127;--y:385.2;--w:783;--h:1;background:#dcdcdc" data-rv="lineX" data-d="0.45"></div>
+<p class="a t f-ar" style="--x:38;--y:789.8;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d="0.60">Baseline</p>
+<div class="a box metric" style="--x:129;--y:802.8;--w:781;--h:1;background:#dcdcdc" data-rv="lineX" data-d="0.55"></div>
+<p class="a t f-ar" style="--x:38;--y:945.8;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d="0.70">Descender</p>
+<div class="a box metric" style="--x:149;--y:958.8;--w:761;--h:1;background:#dcdcdc" data-rv="lineX" data-d="0.65"></div>
+<p class="a t f-hn bigR" style="--x:188.47;--y:128;--fs:777.831;--lh:777.831;color:#333" data-rv="up" data-d=".2" aria-live="polite">R</p>
+</div>
+<div class="a box card" style="--x:970;--y:30;--w:910;--h:1080;background:#f9f9f9" data-rv="up" data-d=".1">
+<p class="a t f-ar" style="--x:21.2;--y:67;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d=".3">Uppercase</p>
+<button type="button" class="a cell" style="--x:21.2;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:0" aria-label="A">A</button>
+<button type="button" class="a cell" style="--x:107.36;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:1" aria-label="B">B</button>
+<button type="button" class="a cell" style="--x:193.52;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:2" aria-label="C">C</button>
+<button type="button" class="a cell" style="--x:279.68;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:3" aria-label="D">D</button>
+<button type="button" class="a cell" style="--x:365.84;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:4" aria-label="E">E</button>
+<button type="button" class="a cell" style="--x:452;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:5" aria-label="F">F</button>
+<button type="button" class="a cell" style="--x:538.16;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:6" aria-label="G">G</button>
+<button type="button" class="a cell" style="--x:624.32;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:7" aria-label="H">H</button>
+<button type="button" class="a cell" style="--x:710.48;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:8" aria-label="I">I</button>
+<button type="button" class="a cell" style="--x:796.64;--y:113;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:9" aria-label="J">J</button>
+<button type="button" class="a cell" style="--x:21.2;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:10" aria-label="K">K</button>
+<button type="button" class="a cell" style="--x:107.36;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:11" aria-label="L">L</button>
+<button type="button" class="a cell" style="--x:193.52;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:12" aria-label="M">M</button>
+<button type="button" class="a cell" style="--x:279.68;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:13" aria-label="N">N</button>
+<button type="button" class="a cell" style="--x:365.84;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:14" aria-label="O">O</button>
+<button type="button" class="a cell" style="--x:452;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:15" aria-label="P">P</button>
+<button type="button" class="a cell" style="--x:538.16;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:16" aria-label="Q">Q</button>
+<button type="button" class="a cell on" style="--x:624.32;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:17" aria-label="R">R</button>
+<button type="button" class="a cell" style="--x:710.48;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:18" aria-label="S">S</button>
+<button type="button" class="a cell" style="--x:796.64;--y:199.16;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:19" aria-label="T">T</button>
+<button type="button" class="a cell" style="--x:21.2;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:20" aria-label="U">U</button>
+<button type="button" class="a cell" style="--x:107.36;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:21" aria-label="V">V</button>
+<button type="button" class="a cell" style="--x:193.52;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:22" aria-label="W">W</button>
+<button type="button" class="a cell" style="--x:279.68;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:23" aria-label="X">X</button>
+<button type="button" class="a cell" style="--x:365.84;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:24" aria-label="Y">Y</button>
+<button type="button" class="a cell" style="--x:452;--y:285.32;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:25" aria-label="Z">Z</button>
+<p class="a t f-ar" style="--x:21.2;--y:393.4;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d=".3">Lowercase</p>
+<button type="button" class="a cell" style="--x:21.2;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:26" aria-label="a">a</button>
+<button type="button" class="a cell" style="--x:107.36;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:27" aria-label="b">b</button>
+<button type="button" class="a cell" style="--x:193.52;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:28" aria-label="c">c</button>
+<button type="button" class="a cell" style="--x:279.68;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:29" aria-label="d">d</button>
+<button type="button" class="a cell" style="--x:365.84;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:30" aria-label="e">e</button>
+<button type="button" class="a cell" style="--x:452;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:31" aria-label="f">f</button>
+<button type="button" class="a cell" style="--x:538.16;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:32" aria-label="g">g</button>
+<button type="button" class="a cell" style="--x:624.32;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:33" aria-label="h">h</button>
+<button type="button" class="a cell" style="--x:710.48;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:34" aria-label="i">i</button>
+<button type="button" class="a cell" style="--x:796.64;--y:439.4;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:35" aria-label="j">j</button>
+<button type="button" class="a cell" style="--x:21.2;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:36" aria-label="k">k</button>
+<button type="button" class="a cell" style="--x:107.36;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:37" aria-label="l">l</button>
+<button type="button" class="a cell" style="--x:193.52;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:38" aria-label="m">m</button>
+<button type="button" class="a cell" style="--x:279.68;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:39" aria-label="n">n</button>
+<button type="button" class="a cell" style="--x:365.84;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:40" aria-label="o">o</button>
+<button type="button" class="a cell" style="--x:452;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:41" aria-label="p">p</button>
+<button type="button" class="a cell" style="--x:538.16;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:42" aria-label="q">q</button>
+<button type="button" class="a cell" style="--x:624.32;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:43" aria-label="r">r</button>
+<button type="button" class="a cell" style="--x:710.48;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:44" aria-label="s">s</button>
+<button type="button" class="a cell" style="--x:796.64;--y:525.56;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:45" aria-label="t">t</button>
+<button type="button" class="a cell" style="--x:21.2;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:46" aria-label="u">u</button>
+<button type="button" class="a cell" style="--x:107.36;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:47" aria-label="v">v</button>
+<button type="button" class="a cell" style="--x:193.52;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:48" aria-label="w">w</button>
+<button type="button" class="a cell" style="--x:279.68;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:49" aria-label="x">x</button>
+<button type="button" class="a cell" style="--x:365.84;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:50" aria-label="y">y</button>
+<button type="button" class="a cell" style="--x:452;--y:611.72;--w:86.16;--h:86.16;--fs:48;--lh:60;--ci:51" aria-label="z">z</button>
+<p class="a t f-ar" style="--x:21.2;--y:719.8;--fs:20.4;--lh:25.5;color:#bdbdbd" data-tw data-d=".3">Numerals &amp; Symbols</p>
+<button type="button" class="a cell" style="--x:21.2;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:52" aria-label="1">1</button>
+<button type="button" class="a cell" style="--x:107.36;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:53" aria-label="2">2</button>
+<button type="button" class="a cell" style="--x:193.52;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:54" aria-label="3">3</button>
+<button type="button" class="a cell" style="--x:279.68;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:55" aria-label="4">4</button>
+<button type="button" class="a cell" style="--x:365.84;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:56" aria-label="5">5</button>
+<button type="button" class="a cell" style="--x:452;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:57" aria-label="6">6</button>
+<button type="button" class="a cell" style="--x:538.16;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:58" aria-label="7">7</button>
+<button type="button" class="a cell" style="--x:624.32;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:59" aria-label="8">8</button>
+<button type="button" class="a cell" style="--x:710.48;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:60" aria-label="9">9</button>
+<button type="button" class="a cell" style="--x:796.64;--y:765.8;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:61" aria-label="0">0</button>
+<button type="button" class="a cell" style="--x:21.2;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:62" aria-label="!">!</button>
+<button type="button" class="a cell" style="--x:107.36;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:63" aria-label="?">?</button>
+<button type="button" class="a cell" style="--x:193.52;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:64" aria-label="@">@</button>
+<button type="button" class="a cell" style="--x:279.68;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:65" aria-label="#">#</button>
+<button type="button" class="a cell" style="--x:365.84;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:66" aria-label="$">$</button>
+<button type="button" class="a cell" style="--x:452;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:67" aria-label="%">%</button>
+<button type="button" class="a cell" style="--x:538.16;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:68" aria-label="&amp;">&amp;</button>
+<button type="button" class="a cell" style="--x:624.32;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:69" aria-label="*">*</button>
+<button type="button" class="a cell" style="--x:710.48;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:70" aria-label="(">(</button>
+<button type="button" class="a cell" style="--x:796.64;--y:851.96;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:71" aria-label=")">)</button>
+<button type="button" class="a cell" style="--x:21.2;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:72" aria-label="+">+</button>
+<button type="button" class="a cell" style="--x:107.36;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:73" aria-label="=">=</button>
+<button type="button" class="a cell" style="--x:193.52;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:74" aria-label="/">/</button>
+<button type="button" class="a cell" style="--x:279.68;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:75" aria-label="€">€</button>
+<button type="button" class="a cell" style="--x:365.84;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:76" aria-label="©">©</button>
+<button type="button" class="a cell" style="--x:452;--y:938.12;--w:86.16;--h:86.16;--fs:43.2;--lh:54;--ci:77" aria-label="®">®</button>
+</div>
+</section>
+
+<section class="sec " data-s="s08" style="--sh:650;background:#121212" aria-label="Weight &amp; Italic">
+<h2 class="a t f-in ttl" style="--x:203.33;--y:149.96;--fs:25.659;--lh:32.074;color:#f2f2f2" data-tw>Weight &amp; Italic</h2>
+<p class="a t f-in w" style="--x:970;--y:150;--fs:17;--lh:25;--w:440;color:#f2f2f2" data-lines>Repeating the same Aa specimen across weights makes the differences easier to see. The upright and italic rows show how stroke thickness and slant change the rhythm of the same pair of letters.</p>
+<p class="a t f-kr ko w" style="--x:1429;--y:150;--fs:15.034;--lh:26.059;--w:441;color:#e6e6e6" data-lines data-d=".15">같은 ‘Aa’를 여러 굵기로 배치해 획의 두께가 달라지는 모습을 비교했습니다. 정체와 이탤릭을 위아래로 놓아, 굵기와 기울기가 글자의 인상을 어떻게 바꾸는지 살펴봤습니다.</p>
+</section>
+
+<section class="sec " data-s="s09" style="--sh:1140;background:#000" aria-label="Aa 굵기별·이탤릭 스페시먼">
+<div class="a box card" style="--x:40;--y:30;--w:1840;--h:1080;background:#f7f7f5" data-rv="up">
+<p class="a t f-hn aa" style="--x:118;--y:236;--fs:150;--lh:225;--ls:3;color:#000;font-weight:100;font-style:normal" data-rv="up" data-d="0.15">Aa</p>
+<p class="a t f-hn aa" style="--x:48;--y:559;--fs:150;--lh:225;--ls:3;color:#000;font-weight:100;font-style:italic;width:calc(300*var(--u));text-align:center" data-rv="up" data-d="0.27">Aa</p>
+<p class="a t f-hn aa" style="--x:390;--y:236;--fs:150;--lh:225;--ls:3;color:#000;font-weight:200;font-style:normal" data-rv="up" data-d="0.23">Aa</p>
+<p class="a t f-hn aa" style="--x:390;--y:559;--fs:150;--lh:225;--ls:3;color:#000;font-weight:200;font-style:italic" data-rv="up" data-d="0.35">Aa</p>
+<p class="a t f-hn aa" style="--x:955;--y:236;--fs:150;--lh:225;--ls:3;color:#000;font-weight:400;font-style:normal" data-rv="up" data-d="0.39">Aa</p>
+<p class="a t f-hn aa" style="--x:955;--y:559;--fs:150;--lh:225;--ls:3;color:#000;font-weight:400;font-style:italic" data-rv="up" data-d="0.51">Aa</p>
+<p class="a t f-hn aa" style="--x:668;--y:233;--fs:150;--lh:225;--ls:3;color:#000;font-weight:300;font-style:normal" data-rv="up" data-d="0.31">Aa</p>
+<p class="a t f-hn aa" style="--x:668;--y:556;--fs:150;--lh:225;--ls:3;color:#000;font-weight:300;font-style:italic" data-rv="up" data-d="0.43">Aa</p>
+<p class="a t f-hn aa" style="--x:1247;--y:236;--fs:150;--lh:225;--ls:3;color:#000;font-weight:500;font-style:normal" data-rv="up" data-d="0.47">Aa</p>
+<p class="a t f-hn aa" style="--x:1247;--y:559;--fs:150;--lh:225;--ls:3;color:#000;font-weight:500;font-style:italic" data-rv="up" data-d="0.59">Aa</p>
+<p class="a t f-hn aa" style="--x:1545;--y:236;--fs:150;--lh:225;--ls:3;color:#000;font-weight:700;font-style:normal" data-rv="up" data-d="0.55">Aa</p>
+<p class="a t f-hn aa" style="--x:1545;--y:559;--fs:150;--lh:225;--ls:3;color:#000;font-weight:700;font-style:italic" data-rv="up" data-d="0.67">Aa</p>
+<p class="a t f-fr w" style="--x:153;--y:491;--fs:20;--lh:32;--ls:0.8;--w:90;color:#606060" data-tw data-d=".6">Ultra Thin</p>
+<p class="a t f-fr w" style="--x:99;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Ultra Light Italic</p>
+<p class="a t f-fr w" style="--x:453;--y:491;--fs:20;--lh:32;--ls:0.8;--w:41;color:#606060;text-align:center" data-tw data-d=".6">Thin</p>
+<p class="a t f-fr w" style="--x:374;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Thin Italic</p>
+<p class="a t f-fr w" style="--x:722;--y:491;--fs:20;--lh:32;--ls:0.8;--w:69;color:#606060;text-align:center" data-tw data-d=".6">Light</p>
+<p class="a t f-fr w" style="--x:656;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Light Italic</p>
+<p class="a t f-fr w" style="--x:986;--y:491;--fs:20;--lh:32;--ls:0.8;--w:119;color:#606060;text-align:center" data-tw data-d=".6">Reqular</p>
+<p class="a t f-fr w" style="--x:946;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Italic</p>
+<p class="a t f-fr w" style="--x:1281;--y:491;--fs:20;--lh:32;--ls:0.8;--w:119;color:#606060;text-align:center" data-tw data-d=".6">Medium</p>
+<p class="a t f-fr w" style="--x:1240;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Medium Italic</p>
+<p class="a t f-fr w" style="--x:1582;--y:491;--fs:20;--lh:32;--ls:0.8;--w:119;color:#606060;text-align:center" data-tw data-d=".6">Bold</p>
+<p class="a t f-fr w" style="--x:1541;--y:814;--fs:20;--lh:32;--ls:0.8;--w:200;color:#606060;text-align:center" data-tw data-d=".6">Bold Italic</p>
+<div class="a box wline" style="--x:117;--y:451;--w:1620;--h:20" data-rv="wipeL" data-d=".3"><svg viewBox="0 0 1620 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 6.67 0 13.33 0 20C27 19.83 54 19.67 81 19.5C567 16.5 1053 13.5 1539 10.5C1566 10.33 1593 10.17 1620 10C1593 9.83 1566 9.67 1539 9.5C1053 6.5 567 3.5 81 .5C54 .33 27 .17 0 0Z" fill="#bebebe"/></svg></div>
+<div class="a box wline" style="--x:117;--y:774;--w:1620;--h:20" data-rv="wipeL" data-d=".45"><svg viewBox="0 0 1620 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C0 6.67 0 13.33 0 20C27 19.83 54 19.67 81 19.5C567 16.5 1053 13.5 1539 10.5C1566 10.33 1593 10.17 1620 10C1593 9.83 1566 9.67 1539 9.5C1053 6.5 567 3.5 81 .5C54 .33 27 .17 0 0Z" fill="#bebebe"/></svg></div>
+</div>
+</section>
+
+<section class="sec " data-s="s10a" style="--sh:650;background:#121212" aria-label="Inside the Lowercase a">
+<h2 class="a t f-in ttl" style="--x:203.33;--y:149.96;--fs:25.659;--lh:32.074;color:#f2f2f2" data-tw>Inside the Lowercase a</h2>
+<p class="a t f-in w" style="--x:970;--y:150;--fs:17;--lh:25;--w:440;color:#f2f2f2" data-lines>I traced the lowercase a over a construction grid to examine how its bowl, stem, and internal space fit together. The grid makes the transitions between straight and curved strokes visible.</p>
+<p class="a t f-kr ko w" style="--x:1429;--y:150;--fs:15.034;--lh:26.059;--w:441;color:#e6e6e6" data-lines data-d=".15">소문자 ‘a’를 그리드 위에 따라 그리며 둥근 획과 세로획, 글자 안쪽 공간이 어떻게 맞물리는지 살펴봤습니다. 곡선이 직선으로 이어지는 부분을 확대해 획의 연결을 확인했습니다.</p>
+</section>
+
+<section class="sec " data-s="s10b" style="--sh:1154;background:#151515" aria-label="Inside the Lowercase a — 소문자 a 구성 그리드">
+<div class="a box page" style="--x:43;--y:37;--w:907;--h:1061;background:#f7f7f5"></div>
+<div class="a box page" style="--x:970;--y:37;--w:905;--h:1061;background:#f7f7f5"></div>
+<div class="a box " style="--x:78;--y:53;--w:847;--h:1.2;background:#1a1a1a" data-rv="lineX" data-d=".4"></div>
+<p class="a t f-in w5" style="--x:78;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".5">Helvetica Neue</p>
+<p class="a t f-in w5" style="--x:294;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".5">Construction</p>
+<p class="a t f-in w5" style="--x:907;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".5">26</p>
+<p class="a t f-in w6" style="--x:70;--y:90;--fs:124;--lh:120;--ls:-4.96;color:#1a1a1a" data-split data-d=".6">Construction<br>Grid/Concept</p>
+<div class="a box " style="--x:995;--y:53;--w:845;--h:1.2;background:#1a1a1a" data-rv="lineX" data-d=".5"></div>
+<p class="a t f-in w5" style="--x:995;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">Helvetica Neue</p>
+<p class="a t f-in w5" style="--x:1210;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">Construction</p>
+<p class="a t f-in w5" style="--x:1823;--y:58;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".6">27</p>
+<div class="a box " style="--x:995;--y:129;--w:845;--h:1;background:#1a1a1a" data-rv="lineX" data-d=".6"></div>
+<p class="a t f-in" style="--x:995;--y:134;--fs:14;--lh:14;color:#1a1a1a" data-tw data-d=".7">[a]</p>
+<div class="a box agrid" style="--x:993;--y:167;--w:851;--h:1105"><svg class="grid" viewBox="0 0 851 1105" preserveAspectRatio="none" fill="none" role="img" aria-label="구성 그리드" xmlns="http://www.w3.org/2000/svg"><g ><path d="M0.5 -215.5H850.5V888.5H0.5V-215.5Z" stroke="#B9B9B9"/><path d="M0 889V-216H851M12.9 -216V889M25.8 -216V889M38.7 -216V889M51.6 -216V889M64.5 -216V889M77.4 -216V889M90.3 -216V889M103.2 -216V889M116.1 -216V889M129 -216V889M141.9 -216V889M154.8 -216V889M167.7 -216V889M180.6 -216V889M193.5 -216V889M206.4 -216V889M219.3 -216V889M232.2 -216V889M245.1 -216V889M258 -216V889M270.9 -216V889M283.8 -216V889M296.7 -216V889M309.6 -216V889M322.5 -216V889M335.4 -216V889M348.3 -216V889M361.2 -216V889M374.1 -216V889M387 -216V889M399.9 -216V889M412.8 -216V889M425.7 -216V889M438.6 -216V889M451.5 -216V889M464.4 -216V889M477.3 -216V889M490.2 -216V889M503.1 -216V889M516 -216V889M528.9 -216V889M541.8 -216V889M554.7 -216V889M567.6 -216V889M580.5 -216V889M593.4 -216V889M606.3 -216V889M619.2 -216V889M632.1 -216V889M645 -216V889M657.9 -216V889M670.8 -216V889M683.7 -216V889M696.6 -216V889M709.5 -216V889M722.4 -216V889M735.3 -216V889M748.2 -216V889M761.1 -216V889M774 -216V889M786.9 -216V889M799.8 -216V889M812.7 -216V889M825.6 -216V889M838.5 -216V889M0 -203.1H851M0 -190.2H851M0 -177.3H851M0 -164.4H851M0 -151.5H851M0 -138.6H851M0 -125.7H851M0 -112.8H851M0 -99.9H851M0 -87H851M0 -74.1H851M0 -61.2H851M0 -48.3H851M0 -35.4H851M0 -22.5H851M0 -9.60001H851M0 3.3H851M0 16.2H851M0 29.1H851M0 42H851M0 54.9H851M0 67.8H851M0 80.7H851M0 93.6H851M0 106.5H851M0 119.4H851M0 132.3H851M0 145.2H851M0 158.1H851M0 171H851M0 183.9H851M0 196.8H851M0 209.7H851M0 222.6H851M0 235.5H851M0 248.4H851M0 261.3H851M0 274.2H851M0 287.1H851M0 300H851M0 312.9H851M0 325.8H851M0 338.7H851M0 351.6H851M0 364.5H851M0 377.4H851M0 390.3H851M0 403.2H851M0 416.1H851M0 429H851M0 441.9H851M0 454.8H851M0 467.7H851M0 480.6H851M0 493.5H851M0 506.4H851M0 519.3H851M0 532.2H851M0 545.1H851M0 558H851M0 570.9H851M0 583.8H851M0 596.7H851M0 609.6H851M0 622.5H851M0 635.4H851M0 648.3H851M0 661.2H851M0 674.1H851M0 687H851M0 699.9H851M0 712.8H851M0 725.7H851M0 738.6H851M0 751.5H851M0 764.4H851M0 777.3H851M0 790.2H851M0 803.1H851M0 816H851M0 828.9H851M0 841.8H851M0 854.7H851M0 867.6H851M0 880.5H851" stroke-width="0.7" stroke="#C9C9C9"/></g></svg><svg class="aout" viewBox="0 0 851 1105" preserveAspectRatio="none" fill="none" role="img" aria-label="소문자 a 윤곽선과 기준점" xmlns="http://www.w3.org/2000/svg"><g><path d="M407.3 36.4004C197.6 36.4004 66.2002 144.9 59.5002 305.3H209.3C219.3 206 295.8 149.4 407.3 149.4C520.4 149.4 588.7 189.2 588.7 256.4C587 320.6 577 345 405.6 363.4L324.1 375.6C169.3 389.3 31.2002 436.7 31.2002 612.4C31.2002 782 232.6 837 302.5 837C422.3 837 538.8 786.6 595.3 688.8L612 691.9C607 779 633.6 821.8 721.8 821.8C771.7 821.8 800 820.2 821.6 818.7V701C750.1 707.2 736.8 704.1 736.8 643V288.5C736.8 106.7 617 36.4004 407.3 36.4004ZM592 389.3V497.8C592 653.7 452.2 722.4 337.4 722.4C254.2 722.4 184.3 687.3 184.3 612.4C184.3 529.9 245.9 500.9 345.7 484.1L418.9 471.8C517.1 452 557.1 430.6 592 389.3Z" fill="white" stroke-width="2.6" stroke="#1A1A1A"/><path d="M197.6 36.4004H407.3H617M66.2002 144.9L59.5002 305.3M219.3 206L209.3 305.3M295.8 149.4H407.3H520.4M588.7 189.2V256.4L587 320.6M577 345L405.6 363.4M169.3 389.3L324.1 375.6M31.2002 436.7V612.4V782M232.6 837H302.5H422.3M538.8 786.6L595.3 688.8M607 779L612 691.9M633.6 821.8H721.8H771.7M750.1 707.2L821.6 701M736.8 704.1V643M736.8 106.7V288.5M592 653.7V497.8M452.2 722.4H337.4H254.2M184.3 687.3V612.4V529.9M245.9 500.9L345.7 484.1M557.1 430.6L592 389.3" stroke-width="2.2" stroke="#1A1A1A"/><path d="M197.6 40.9004C200.085 40.9004 202.1 38.8857 202.1 36.4004C202.1 33.9151 200.085 31.9004 197.6 31.9004C195.114 31.9004 193.1 33.9151 193.1 36.4004C193.1 38.8857 195.114 40.9004 197.6 40.9004Z" fill="#1A1A1A"/><path d="M617 40.9004C619.485 40.9004 621.5 38.8857 621.5 36.4004C621.5 33.9151 619.485 31.9004 617 31.9004C614.515 31.9004 612.5 33.9151 612.5 36.4004C612.5 38.8857 614.515 40.9004 617 40.9004Z" fill="#1A1A1A"/><path d="M66.2002 149.4C68.6855 149.4 70.7002 147.386 70.7002 144.9C70.7002 142.415 68.6855 140.4 66.2002 140.4C63.7149 140.4 61.7002 142.415 61.7002 144.9C61.7002 147.386 63.7149 149.4 66.2002 149.4Z" fill="#1A1A1A"/><path d="M219.3 210.5C221.785 210.5 223.8 208.485 223.8 206C223.8 203.515 221.785 201.5 219.3 201.5C216.815 201.5 214.8 203.515 214.8 206C214.8 208.485 216.815 210.5 219.3 210.5Z" fill="#1A1A1A"/><path d="M295.8 153.9C298.285 153.9 300.3 151.886 300.3 149.4C300.3 146.915 298.285 144.9 295.8 144.9C293.315 144.9 291.3 146.915 291.3 149.4C291.3 151.886 293.315 153.9 295.8 153.9Z" fill="#1A1A1A"/><path d="M520.4 153.9C522.886 153.9 524.9 151.886 524.9 149.4C524.9 146.915 522.886 144.9 520.4 144.9C517.915 144.9 515.9 146.915 515.9 149.4C515.9 151.886 517.915 153.9 520.4 153.9Z" fill="#1A1A1A"/><path d="M588.7 193.699C591.185 193.699 593.2 191.685 593.2 189.199C593.2 186.714 591.185 184.699 588.7 184.699C586.215 184.699 584.2 186.714 584.2 189.199C584.2 191.685 586.215 193.699 588.7 193.699Z" fill="#1A1A1A"/><path d="M587 325.1C589.485 325.1 591.5 323.085 591.5 320.6C591.5 318.114 589.485 316.1 587 316.1C584.515 316.1 582.5 318.114 582.5 320.6C582.5 323.085 584.515 325.1 587 325.1Z" fill="#1A1A1A"/><path d="M577 349.5C579.485 349.5 581.5 347.485 581.5 345C581.5 342.515 579.485 340.5 577 340.5C574.515 340.5 572.5 342.515 572.5 345C572.5 347.485 574.515 349.5 577 349.5Z" fill="#1A1A1A"/><path d="M169.3 393.801C171.785 393.801 173.8 391.786 173.8 389.301C173.8 386.815 171.785 384.801 169.3 384.801C166.815 384.801 164.8 386.815 164.8 389.301C164.8 391.786 166.815 393.801 169.3 393.801Z" fill="#1A1A1A"/><path d="M31.2002 441.199C33.6855 441.199 35.7002 439.185 35.7002 436.699C35.7002 434.214 33.6855 432.199 31.2002 432.199C28.7149 432.199 26.7002 434.214 26.7002 436.699C26.7002 439.185 28.7149 441.199 31.2002 441.199Z" fill="#1A1A1A"/><path d="M31.2002 786.5C33.6855 786.5 35.7002 784.485 35.7002 782C35.7002 779.515 33.6855 777.5 31.2002 777.5C28.7149 777.5 26.7002 779.515 26.7002 782C26.7002 784.485 28.7149 786.5 31.2002 786.5Z" fill="#1A1A1A"/><path d="M232.6 841.5C235.085 841.5 237.1 839.485 237.1 837C237.1 834.515 235.085 832.5 232.6 832.5C230.114 832.5 228.1 834.515 228.1 837C228.1 839.485 230.114 841.5 232.6 841.5Z" fill="#1A1A1A"/><path d="M422.3 841.5C424.785 841.5 426.8 839.485 426.8 837C426.8 834.515 424.785 832.5 422.3 832.5C419.815 832.5 417.8 834.515 417.8 837C417.8 839.485 419.815 841.5 422.3 841.5Z" fill="#1A1A1A"/><path d="M538.8 791.1C541.285 791.1 543.3 789.085 543.3 786.6C543.3 784.114 541.285 782.1 538.8 782.1C536.315 782.1 534.3 784.114 534.3 786.6C534.3 789.085 536.315 791.1 538.8 791.1Z" fill="#1A1A1A"/><path d="M607 783.5C609.485 783.5 611.5 781.485 611.5 779C611.5 776.515 609.485 774.5 607 774.5C604.515 774.5 602.5 776.515 602.5 779C602.5 781.485 604.515 783.5 607 783.5Z" fill="#1A1A1A"/><path d="M633.6 826.301C636.085 826.301 638.1 824.286 638.1 821.801C638.1 819.315 636.085 817.301 633.6 817.301C631.114 817.301 629.1 819.315 629.1 821.801C629.1 824.286 631.114 826.301 633.6 826.301Z" fill="#1A1A1A"/><path d="M771.7 826.301C774.185 826.301 776.2 824.286 776.2 821.801C776.2 819.315 774.185 817.301 771.7 817.301C769.215 817.301 767.2 819.315 767.2 821.801C767.2 824.286 769.215 826.301 771.7 826.301Z" fill="#1A1A1A"/><path d="M750.1 711.699C752.585 711.699 754.6 709.685 754.6 707.199C754.6 704.714 752.585 702.699 750.1 702.699C747.614 702.699 745.6 704.714 745.6 707.199C745.6 709.685 747.614 711.699 750.1 711.699Z" fill="#1A1A1A"/><path d="M736.8 708.6C739.285 708.6 741.3 706.585 741.3 704.1C741.3 701.614 739.285 699.6 736.8 699.6C734.315 699.6 732.3 701.614 732.3 704.1C732.3 706.585 734.315 708.6 736.8 708.6Z" fill="#1A1A1A"/><path d="M736.8 111.199C739.285 111.199 741.3 109.185 741.3 106.699C741.3 104.214 739.285 102.199 736.8 102.199C734.315 102.199 732.3 104.214 732.3 106.699C732.3 109.185 734.315 111.199 736.8 111.199Z" fill="#1A1A1A"/><path d="M592 658.199C594.485 658.199 596.5 656.185 596.5 653.699C596.5 651.214 594.485 649.199 592 649.199C589.515 649.199 587.5 651.214 587.5 653.699C587.5 656.185 589.515 658.199 592 658.199Z" fill="#1A1A1A"/><path d="M452.2 726.9C454.685 726.9 456.7 724.886 456.7 722.4C456.7 719.915 454.685 717.9 452.2 717.9C449.715 717.9 447.7 719.915 447.7 722.4C447.7 724.886 449.715 726.9 452.2 726.9Z" fill="#1A1A1A"/><path d="M254.2 726.9C256.685 726.9 258.7 724.886 258.7 722.4C258.7 719.915 256.685 717.9 254.2 717.9C251.715 717.9 249.7 719.915 249.7 722.4C249.7 724.886 251.715 726.9 254.2 726.9Z" fill="#1A1A1A"/><path d="M184.3 691.801C186.785 691.801 188.8 689.786 188.8 687.301C188.8 684.815 186.785 682.801 184.3 682.801C181.815 682.801 179.8 684.815 179.8 687.301C179.8 689.786 181.815 691.801 184.3 691.801Z" fill="#1A1A1A"/><path d="M184.3 534.4C186.785 534.4 188.8 532.386 188.8 529.9C188.8 527.415 186.785 525.4 184.3 525.4C181.815 525.4 179.8 527.415 179.8 529.9C179.8 532.386 181.815 534.4 184.3 534.4Z" fill="#1A1A1A"/><path d="M245.9 505.4C248.386 505.4 250.4 503.386 250.4 500.9C250.4 498.415 248.386 496.4 245.9 496.4C243.415 496.4 241.4 498.415 241.4 500.9C241.4 503.386 243.415 505.4 245.9 505.4Z" fill="#1A1A1A"/><path d="M557.1 435.1C559.585 435.1 561.6 433.085 561.6 430.6C561.6 428.114 559.585 426.1 557.1 426.1C554.614 426.1 552.6 428.114 552.6 430.6C552.6 433.085 554.614 435.1 557.1 435.1Z" fill="#1A1A1A"/><path d="M66.5 298.301H52.5V312.301H66.5V298.301Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M216.3 298.301H202.3V312.301H216.3V298.301Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M407.3 157.4C411.718 157.4 415.3 153.819 415.3 149.4C415.3 144.982 411.718 141.4 407.3 141.4C402.882 141.4 399.3 144.982 399.3 149.4C399.3 153.819 402.882 157.4 407.3 157.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M407.3 44C411.718 44 415.3 40.4183 415.3 36C415.3 31.5817 411.718 28 407.3 28C402.882 28 399.3 31.5817 399.3 36C399.3 40.4183 402.882 44 407.3 44Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M595.7 249.4H581.7V263.4H595.7V249.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M405.6 371.4C410.018 371.4 413.6 367.819 413.6 363.4C413.6 358.982 410.018 355.4 405.6 355.4C401.181 355.4 397.6 358.982 397.6 363.4C397.6 367.819 401.181 371.4 405.6 371.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M324.1 383.6C328.518 383.6 332.1 380.018 332.1 375.6C332.1 371.181 328.518 367.6 324.1 367.6C319.681 367.6 316.1 371.181 316.1 375.6C316.1 380.018 319.681 383.6 324.1 383.6Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M31.2002 620.4C35.6185 620.4 39.2002 616.819 39.2002 612.4C39.2002 607.982 35.6185 604.4 31.2002 604.4C26.7819 604.4 23.2002 607.982 23.2002 612.4C23.2002 616.819 26.7819 620.4 31.2002 620.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M302.5 845C306.918 845 310.5 841.418 310.5 837C310.5 832.582 306.918 829 302.5 829C298.082 829 294.5 832.582 294.5 837C294.5 841.418 298.082 845 302.5 845Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M602.3 681.801H588.3V695.801H602.3V681.801Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M619 684.9H605V698.9H619V684.9Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M721.8 829.801C726.218 829.801 729.8 826.219 729.8 821.801C729.8 817.383 726.218 813.801 721.8 813.801C717.382 813.801 713.8 817.383 713.8 821.801C713.8 826.219 717.382 829.801 721.8 829.801Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M828.6 811.699H814.6V825.699H828.6V811.699Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M828.6 694H814.6V708H828.6V694Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M736.8 651C741.218 651 744.8 647.418 744.8 643C744.8 638.582 741.218 635 736.8 635C732.382 635 728.8 638.582 728.8 643C728.8 647.418 732.382 651 736.8 651Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M736.8 296.5C741.218 296.5 744.8 292.918 744.8 288.5C744.8 284.082 741.218 280.5 736.8 280.5C732.382 280.5 728.8 284.082 728.8 288.5C728.8 292.918 732.382 296.5 736.8 296.5Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M592 505.801C596.418 505.801 600 502.219 600 497.801C600 493.383 596.418 489.801 592 489.801C587.582 489.801 584 493.383 584 497.801C584 502.219 587.582 505.801 592 505.801Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M337.4 730.4C341.819 730.4 345.4 726.819 345.4 722.4C345.4 717.982 341.819 714.4 337.4 714.4C332.982 714.4 329.4 717.982 329.4 722.4C329.4 726.819 332.982 730.4 337.4 730.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M184.3 620.4C188.718 620.4 192.3 616.819 192.3 612.4C192.3 607.982 188.718 604.4 184.3 604.4C179.882 604.4 176.3 607.982 176.3 612.4C176.3 616.819 179.882 620.4 184.3 620.4Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M345.7 492.1C350.118 492.1 353.7 488.518 353.7 484.1C353.7 479.681 350.118 476.1 345.7 476.1C341.282 476.1 337.7 479.681 337.7 484.1C337.7 488.518 341.282 492.1 345.7 492.1Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M418.9 479.801C423.319 479.801 426.9 476.219 426.9 471.801C426.9 467.383 423.319 463.801 418.9 463.801C414.482 463.801 410.9 467.383 410.9 471.801C410.9 476.219 414.482 479.801 418.9 479.801Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/><path d="M592 401C596.418 401 600 397.418 600 393C600 388.582 596.418 385 592 385C587.582 385 584 388.582 584 393C584 397.418 587.582 401 592 401Z" fill="white" stroke-width="2.2" stroke="#1A1A1A"/></g></svg></div>
+</section>
+
+<section class="sec " data-s="s11" style="--sh:1412;background:#121212" aria-label="Branding, Signage, Editorial, Motion">
+<p class="a t f-hn w7 word" style="--x:-0.5;--y:0;--fs:350;--lh:350;--ls:-14;width:calc(1920*var(--u));text-align:center" data-split data-d="0.00">Branding</p>
+<p class="a t f-hn w7 word on" style="--x:0.5;--y:350;--fs:350;--lh:350;--ls:-14;width:calc(1920*var(--u));text-align:center" data-split data-d="0.10">Signage</p>
+<p class="a t f-in w5 num" style="--x:1854;--y:375;--fs:18;--lh:18;color:#d0d0d0" data-tw data-d="0.40">(02)</p>
+<p class="a t f-hn w7 word" style="--x:0;--y:741;--fs:350;--lh:350;--ls:-14;width:calc(1920*var(--u));text-align:center" data-split data-d="0.20">Editorial</p>
+<p class="a t f-in w5 num" style="--x:1854;--y:715;--fs:18;--lh:18;color:#d0d0d0" data-tw data-d="0.50">(03)</p>
+<p class="a t f-hn w7 word" style="--x:0.5;--y:1062;--fs:350;--lh:350;--ls:-14;width:calc(1920*var(--u));text-align:center" data-split data-d="0.30">Motion</p>
+<p class="a t f-in w5 num" style="--x:1854;--y:1055;--fs:18;--lh:18;color:#d0d0d0" data-tw data-d="0.60">(04)</p>
+</section>
+
+<section class="sec " data-s="s12" style="--sh:969;background:#121212" aria-label="New Nueu 모바일 웹 화면 세 장">
+<div class="a phones" style="--x:369.76;--y:130;--w:1736;--h:1043"><div class="a phone" style="--x:0;--y:0;--w:512;--h:1043"><div class="fl"><div class="scr"><div class="a box" style="--x:178;--y:18;--w:138;--h:38;background:#000;border-radius:calc(19*var(--u))"></div><p class="a t f-in w5" style="--x:431;--y:72;--fs:15;--lh:15;color:#111">Menu</p><p class="a t f-in w7" style="--x:24;--y:96;--fs:128;--lh:128;--ls:-7.68;color:#111" data-split data-d=".5">neue</p><div class="a box ph" style="--x:24;--y:250;--w:446;--h:428;background:#bdbdbd"><img src="assets/s12-p1-b.jpg" alt="" loading="lazy"></div><p class="a t f-in w6" style="--x:24;--y:710;--fs:15;--lh:15;color:#111">Work ↘</p><p class="a t f-in w6 w" style="--x:180;--y:710;--fs:17;--lh:21;--w:290;color:#111">A mobile showcase for New Nueu, featuring letterforms, spacing studies, and print applications.</p><div class="a box " style="--x:24;--y:895;--w:446;--h:2;background:#bbb"></div><p class="a t f-in w6" style="--x:24;--y:915;--fs:15;--lh:15;color:#111">01</p><p class="a t f-in w6" style="--x:180;--y:915;--fs:15;--lh:15;color:#e0352b">Linotype</p><p class="a t f-in w6" style="--x:180;--y:934;--fs:15;--lh:15;color:#111">Typefaces</p><div class="a box " style="--x:345;--y:905;--w:125;--h:110;background:#bdbdbd"></div></div></div></div><div class="a phone" style="--x:612;--y:0;--w:512;--h:1043"><div class="fl"><div class="scr"><div class="a box" style="--x:178;--y:18;--w:138;--h:38;background:#000;border-radius:calc(19*var(--u))"></div><p class="a t f-in w5" style="--x:431;--y:72;--fs:15;--lh:15;color:#111">Menu</p><p class="a t f-in w7" style="--x:24;--y:108;--fs:64;--lh:64;--ls:-1.92;color:#111" data-split data-d=".6">Linotype ↗</p><p class="a t f-in w6 w" style="--x:24;--y:215;--fs:14;--lh:18;--w:200;color:#111">Released<br>1983<br><br>Foundry<br>D. Stempel AG, Linotype<br><br>Family<br>Weights x 9<br>Widths x 3<br><br>View Specimen</p><div class="a box " style="--x:232;--y:215;--w:1.5;--h:170;background:#999"></div><p class="a t f-in w5" style="--x:242;--y:215;--fs:11;--lh:14;color:#111">Ultra Light<br>Thin<br>Light<br>Roman<br>Medium<br>Bold<br>Heavy<br>Black<br>Condensed<br>Extended</p><p class="a t f-in w6 w" style="--x:24;--y:430;--fs:16;--lh:20;--w:446;color:#111">Helvetica Neue aims at tackling the inconsistency problem.<br><br>Helvetica Neue is a typeface that specializes in unifying a family that had grown piece by piece into one coherent system, developing refined letterforms for the modern design process. The family entered the market in 1983. The main problem with the original was the lack of a clear and understandable structure of the weights and the widths that would complement each other.</p><div class="a box ph" style="--x:24;--y:800;--w:446;--h:190"><img src="assets/s12-p2-b.jpg" alt="" loading="lazy" style="object-fit:fill;height:156.49%;top:.07%"></div></div></div></div><div class="a phone" style="--x:1224;--y:0;--w:512;--h:1043"><div class="fl"><div class="scr"><div class="a box" style="--x:178;--y:18;--w:138;--h:38;background:#000;border-radius:calc(19*var(--u))"></div><p class="a t f-in w5" style="--x:431;--y:72;--fs:15;--lh:15;color:#111">Menu</p><p class="a t f-in w7 w" style="--x:24;--y:100;--fs:112;--lh:108;--ls:-4.48;--w:446;color:#111;text-align:right" data-split data-d=".7">Neue<br>1983©</p><p class="a t f-in w6" style="--x:24;--y:420;--fs:15;--lh:15;color:#111">History</p><p class="a t f-in w6 w" style="--x:150;--y:420;--fs:17;--lh:21;--w:320;color:#111">What makes it unique is not its weights, widths, numerals or even its famous neutrality. It&#x27;s the balance between letters that truly make Helvetica Neue one of the most used typefaces around. It has been redrawn and refined and has been through a lot of media since the start. We understand the importance of genuine visual clarity.</p><div class="a box ph" style="--x:24;--y:650;--w:446;--h:320;background:#fef8ee"><img src="assets/s12-p3-b.jpg" alt="" loading="lazy" style="object-fit:fill;height:74.69%;left:-7.18%;top:12.79%;width:107.18%"></div><p class="a t f-in w5" style="--x:24;--y:985;--fs:10;--lh:12;color:#111">Helvetica Neue<br>1983</p><p class="a t f-in w5" style="--x:150;--y:985;--fs:10;--lh:10;color:#111">01 / 20</p><p class="a t f-in w5" style="--x:330;--y:985;--fs:10;--lh:10;color:#111">prev</p><p class="a t f-in w5" style="--x:430;--y:985;--fs:10;--lh:10;color:#111">next</p><div class="a box " style="--x:24;--y:698;--w:60;--h:54;background:#fef8ee"></div></div></div></div></div>
+</section>
+
+<section class="sec " data-s="s13" style="--sh:1100;background:#efefec" aria-label="New Nueu 쇼핑백 목업과 NEUE">
+<div class="a box ph zoom" style="--x:0;--y:0;--w:952;--h:1100;background:#bdbdbd" data-rv="wipeB"><img src="assets/s13-b.jpg" alt="NEW NUEU 쇼핑백 목업" loading="lazy"></div>
+<p class="a t f-in w5" style="--x:970;--y:535;--fs:20;--lh:24;color:#000" data-tw data-d=".4">Swiss<br>Neue</p>
+<p class="a t f-in w5" style="--x:1207;--y:535;--fs:20;--lh:24;color:#000" data-tw data-d=".5">Type<br>Family</p>
+<p class="a t f-in w9" style="--x:955;--y:750;--fs:369;--lh:369;--ls:-18.45;color:#000" data-split data-d=".3">NEUE</p>
+</section>
+
+<section class="sec " data-s="s14" style="--sh:1140;background:#000" aria-label="New Nueu 에디토리얼 책 목업">
+<div id="book-mockup" class="a box card ph book" style="--x:40;--y:30;--w:1840;--h:1080;background:#f7f7f5" data-rv="up"><img src="assets/s14-c.jpg" srcset="assets/s14-c.jpg 1600w, assets/s14-book-large.webp 3072w" sizes="96vw" alt="New Nueu 에디토리얼 책 목업" loading="lazy"></div>
+</section>
+</main>
+
+<footer class="case-foot">
+  <a href="../../#projects" class="link-roll"><span data-text="← All projects">← All projects</span></a>
+  <span>New Nueu · 2026</span>
+</footer>
+
+<script>
+/* New Nueu — 모션
+   페이지의 글자는 모두 실제 텍스트. 이 스크립트는 글자를 한 글자·한 단어씩 나눠 움직임을 붙인다.
+   '동작 줄이기' 설정이면 아무것도 하지 않는다(시안 그대로 보임). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const html = document.documentElement;
+  html.classList.add('mo');
+  const fine = matchMedia('(pointer:fine)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const D = el => parseFloat(el.dataset.d || 0);
+
+  /* ── 글자 나누기 ─────────────────────────── */
+  // el 안의 글자(텍스트 노드)를 make(문자) 결과로 바꾼다. <br>·<span> 같은 구조는 그대로 둔다.
+  function eachText(el, fn) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(fn);
+  }
+  // 큰 글자: 한 글자씩 아래에서 올라오기
+  function splitChars(el) {
+    const d0 = D(el), step = .045; let i = 0;
+    const label = el.textContent.replace(/\s+/g, ' ').trim();
+    eachText(el, node => {
+      const frag = document.createDocumentFragment();
+      for (const c of node.textContent) {
+        if (c === ' ' || c === '\n') { frag.append(' '); continue; }
+        const m = document.createElement('span'); m.className = 'chm'; m.setAttribute('aria-hidden', 'true');
+        const s = document.createElement('span'); s.className = 'ch'; s.textContent = c;
+        s.style.setProperty('--d', (d0 + i++ * step).toFixed(3) + 's');
+        m.append(s); frag.append(m);
+      }
+      node.replaceWith(frag);
+    });
+    el.setAttribute('aria-label', label);
+  }
+  // 작은 글자: 타자기
+  function typeChars(el) {
+    const d0 = D(el), step = .028; let i = 0;
+    eachText(el, node => {
+      const frag = document.createDocumentFragment();
+      for (const c of node.textContent) {
+        const s = document.createElement('span'); s.className = 'tc'; s.textContent = c;
+        s.style.setProperty('--d', (d0 + .1 + i++ * step).toFixed(3) + 's');
+        frag.append(s);
+      }
+      node.replaceWith(frag);
+    });
+  }
+  // 문단: 단어로 나눈 뒤, 같은 줄끼리 같은 순서로 올라오기
+  function splitWords(el) {
+    eachText(el, node => {
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(w => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.append(' '); return; }
+        const s = document.createElement('span'); s.className = 'wd'; s.textContent = w; frag.append(s);
+      });
+      node.replaceWith(frag);
+    });
+    const order = () => {
+      const d0 = D(el); let top = null, line = -1;
+      $$('.wd', el).forEach(w => {
+        const t = w.offsetTop;
+        if (top === null || Math.abs(t - top) > 2) { top = t; line++; }
+        w.style.setProperty('--d', (d0 + line * .07).toFixed(3) + 's');
+      });
+    };
+    order(); document.fonts && document.fonts.ready.then(order);
+  }
+  // 숫자가 빠르게 바뀌다가 제자리에 멈추기
+  function scramble(sec) {
+    $$('[data-count] .ch', sec).forEach((s, i) => {
+      const real = s.textContent; let n = 0; const max = 14 + i * 3;
+      setTimeout(() => {
+        const id = setInterval(() => {
+          s.textContent = n++ >= max ? real : String(Math.floor(Math.random() * 10));
+          if (n > max) clearInterval(id);
+        }, 45);
+      }, 400);
+    });
+  }
+
+  $$('[data-split]').forEach(splitChars);
+  $$('[data-tw]').forEach(typeChars);
+  $$('[data-lines]').forEach(splitWords);
+  $$('[data-rv]').forEach(el => el.style.setProperty('--d', D(el) + 's'));
+
+  /* ── 공통 상태 ───────────────────────────── */
+  const mouse = { x: -999, y: -999 };
+  addEventListener('pointermove', e => {
+    mouse.x = e.clientX; mouse.y = e.clientY;
+  }, { passive: true });
+  const ticks = [];
+  const view = sec => { const r = sec.getBoundingClientRect(); return { r, vis: r.bottom > 0 && r.top < innerHeight, p: clamp((innerHeight - r.top) / (innerHeight + r.height)) }; };
+  const S = id => $(`.sec[data-s="${id}"]`);
+
+  /* ── 섹션별 ───────────────────────────────── */
+  // s01: + 는 90도씩 딸깍, 줄마다 스크롤에 따라 좌우로 벌어짐
+  {
+    const sec = S('s01'), plus = $('.plus', sec);
+    const tk = document.createElement('div'); tk.className = 'tk tick';
+    while (plus.firstChild) tk.append(plus.firstChild); plus.append(tk);
+    const [l1, l2, l3] = $$('[data-split]', sec);
+    ticks.push(() => {
+      const { r, vis } = view(sec); if (!vis) return;
+      const k = clamp(-r.top / r.height, 0, 1) * innerWidth;
+      l1.style.transform = `translateX(${(-k * .12).toFixed(1)}px)`;
+      l2.style.transform = `translateX(${(k * .12).toFixed(1)}px)`;
+      l3.style.transform = `translateX(${(-k * .05).toFixed(1)}px)`;
+      plus.style.translate = `0 ${(k * .04).toFixed(1)}px`;
+    });
+  }
+  // s04: 숫자 굴리기
+  const onReveal = { s04: scramble };
+  // s07: 칸에 마우스를 올리면 큰 글자가 바뀜, 가만히 두면 N-E-W-N-U-E-U 순서로 저절로
+  {
+    const sec = S('s07'), big = $('.bigR', sec), cells = $$('.cell', sec);
+    let hover = false, last = 0, idx = 0; const seq = 'NEWNUEU';
+    const pick = cell => {
+      if (!cell || cell.classList.contains('on')) return;
+      cells.forEach(c => c.classList.remove('on')); cell.classList.add('on');
+      big.textContent = cell.textContent;
+      big.classList.remove('pop'); void big.offsetWidth; big.classList.add('pop');
+    };
+    cells.forEach(c => {
+      c.addEventListener('pointerenter', () => { hover = true; pick(c); });
+      c.addEventListener('focus', () => pick(c));
+      c.addEventListener('click', () => pick(c));
+      c.addEventListener('pointerleave', () => { hover = false; last = performance.now(); });
+    });
+    ticks.push(t => {
+      if (hover || !sec.classList.contains('done') || t - last < 1300 || !view(sec).vis) return;
+      last = t; pick(cells.find(c => c.textContent === seq[idx++ % seq.length]));
+    });
+  }
+  // s10b: 그리드가 내려오며 깔리고, 윤곽선이 그려지고, 기준점은 함께 표시
+  {
+    const sec = S('s10b'), svg = $('.aout', sec);
+    const ps = $$('path', svg);
+    ps.forEach((p, i) => {
+      if (i < 2) { p.setAttribute('pathLength', '1'); p.classList.add('draw'); p.style.setProperty('--d', (.5 + i * .6) + 's'); }
+    });
+  }
+  // s11: 화면 가운데에 가까운 단어가 밝아짐
+  {
+    const sec = S('s11'), words = $$('.word', sec), nums = $$('.num', sec);
+    let cur = 1;
+    ticks.push(() => {
+      const { vis } = view(sec); if (!vis) return;
+      let best = 0, bd = 1e9;
+      words.forEach((w, i) => { const r = w.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - innerHeight / 2); if (d < bd) { bd = d; best = i; } });
+      if (best === cur) return; cur = best;
+      words.forEach((w, i) => w.classList.toggle('on', i === best));
+      nums.forEach((n, i) => n.classList.toggle('on', i + 1 === best));
+    });
+  }
+  // s13: 사진이 크게 시작해 스크롤에 따라 제자리로
+  ['s13'].forEach(id => {
+    const sec = S(id), z = $('.zoom', sec);
+    ticks.push(() => { const { vis, p } = view(sec); if (vis) z.style.setProperty('--z', (1.22 - .22 * clamp(p * 1.6)).toFixed(4)); });
+  });
+
+  /* ── 등장 감지 ───────────────────────────── */
+  const secs = $$('.sec');
+  const reveal = sec => requestAnimationFrame(() => {
+    sec.classList.add('in');
+    (onReveal[sec.dataset.s] || (() => {}))(sec);
+    setTimeout(() => sec.classList.add('done'), 2600);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    reveal(e.target); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  secs.forEach(s => io.observe(s));
+
+  /* ── 진행 막대 · 커서 ───────────────────────── */
+  const bar = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'nn-progress' }));
+  let cur = null, cx = 0, cy = 0;
+  if (fine) {
+    cur = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'nn-cur hide' }));
+    addEventListener('pointermove', () => cur.classList.remove('hide'), { passive: true });
+    document.addEventListener('pointerleave', () => cur.classList.add('hide'));
+    document.addEventListener('pointerover', e => cur.classList.toggle('big', !!e.target.closest('a, .cell')));
+  }
+
+  /* ── 매 프레임 ─────────────────────────────── */
+  const loop = t => {
+    const y = scrollY, max = html.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    if (cur) { cx += (mouse.x - cx) * .2; cy += (mouse.y - cy) * .2; cur.style.transform = `translate(${cx}px, ${cy}px)`; }
+    ticks.forEach(f => f(t));
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(()=>{const h=document.querySelector("[data-header]");let last=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("is-hidden",y>last&&y>200);last=y},{passive:true});})();
+</script>
+</body>
+</html>
