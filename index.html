@@ -30,6 +30,11 @@
   .card-media > .nn-type { object-fit:contain; background:#000; filter:brightness(1.08) contrast(.82); }
   .card-media > .nn-print { bottom:auto; height:calc(100% + 3px); }
   .card-media > .nn-mobile { background:#121212; }
+  /* Coming soon: 썸네일을 흐리게 하고 그 위에 문구 */
+  .card.is-soon .card-media > .preview-frame { filter:blur(calc(6 * var(--u))) brightness(.55) saturate(.8); transform:scale(1.04); }
+  .card.is-soon .soon { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; margin:0;
+    color:rgba(255,255,255,.82); font-size:calc(28 * var(--u)); letter-spacing:-0.01em; pointer-events:none; }
+  @media (max-width: 900px) { .card.is-soon .soon { font-size:18px; } .card.is-soon .card-media > .preview-frame { filter:blur(4px) brightness(.55) saturate(.8); } }
 </style>
 </head>
 <body>
@@ -101,19 +106,19 @@
         <p class="card-desc">A typography project exploring the forms of Latin letters.</p>
         <ul class="tags"><li>TYPOGRAPHY</li><li>WEB DESIGN</li></ul>
       </a>
-      <article class="card reveal" data-cat="branding">
-        <div class="card-media" aria-hidden="true">
-          <img class="preview-frame" src="assets/best-for-bestie-cover.webp" alt="" loading="lazy">
+      <article class="card reveal is-soon" data-cat="branding">
+        <div class="card-media">
+          <img class="preview-frame" src="assets/best-for-bestie-cover.jpg" alt="" loading="lazy">
+          <p class="soon">Coming soon</p>
         </div>
         <p class="card-title">Best for Bestie</p>
-        <p class="card-desc">Coming soon</p>
       </article>
-      <article class="card reveal" data-cat="branding web">
-        <div class="card-media" aria-hidden="true">
+      <article class="card reveal is-soon" data-cat="branding web">
+        <div class="card-media">
           <img class="preview-frame" src="assets/lets-sync-cover.webp" alt="" loading="lazy">
+          <p class="soon">Coming soon</p>
         </div>
         <p class="card-title">Let’s Sync!</p>
-        <p class="card-desc">Coming soon</p>
       </article>
     </div>
   </section>
