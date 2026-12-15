@@ -35,6 +35,21 @@
 }
 </style>
 <link rel="stylesheet" href="../../css/project-back.css">
+<style>
+/* 한글 견본 인터랙션 오버레이 */
+@font-face{font-family:'FreesentationSpec';font-weight:500;font-display:swap;src:url(media/Freesentation-5Medium.woff2) format('woff2')}
+.stage .spec{position:absolute;left:0;top:31.7939%;width:100%;height:7.1708%;pointer-events:none;opacity:0;transition:opacity .25s}
+.stage .spec.is-ready{opacity:1}
+.spec .cell{pointer-events:all;cursor:default}
+.spec .cell rect{fill:#fff;stroke:#ddd;stroke-width:1;transition:fill .12s,stroke .12s}
+.spec .cell text{fill:#333;font-family:'FreesentationSpec',sans-serif;font-weight:500;transition:fill .12s}
+.spec .cell.on rect{fill:#333;stroke:#ddd}
+.spec .cell.on text{fill:#fff}
+.spec .big{fill:#6a64f7;font-family:'FreesentationSpec',sans-serif;font-weight:500;text-anchor:middle}
+.spec .big.pop{animation:specPop .16s var(--ease-out,ease-out)}
+@keyframes specPop{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spec .big.pop{animation:none}}
+</style>
 </head>
 <body>
 <header class="site-header" data-header>
@@ -509,6 +524,7 @@
 
 
 
+<svg class="spec" data-spec viewBox="0 4788.48 1920 1080" aria-hidden="true"></svg>
 <video src="media/hero.mp4" muted loop playsinline preload="auto" autoplay style="left:0.0000%;top:0.0000%;width:100.0000%;height:8.0207%;border-radius:0.0000cqw"></video>
 <video src="media/typewriter.mp4" muted loop playsinline preload="metadata" style="left:0.0000%;top:24.0223%;width:100.0000%;height:7.5724%;border-radius:0.0000cqw"></video>
 <video src="media/gradient.mp4" muted loop playsinline preload="metadata" style="left:50.5208%;top:41.8995%;width:47.3958%;height:7.1708%;border-radius:0.5208cqw"></video>
@@ -517,6 +533,58 @@
 <video src="media/hero.mp4" muted loop playsinline preload="metadata" style="left:2.0833%;top:85.0608%;width:95.8333%;height:7.1708%;border-radius:0.5208cqw"></video>
 <video src="media/outline.mp4" muted loop playsinline preload="metadata" style="left:0%;top:16.8515%;width:100%;height:7.1708%;border-radius:0"></video>
 </div>
+
+<script>
+/* 한글 견본: 호버하면 왼쪽 글자면에 그 글자를 크게 보여줌 (Figma 244:51 / 244:68 좌표 그대로) */
+(function(){
+  var svg=document.querySelector('[data-spec]'); if(!svg||!document.fonts) return;
+  var NS='http://www.w3.org/2000/svg', Y0=4788.48, FS=777.8314, DEF='ㄱ';
+  var GRID=[
+    {y:141,rows:['ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅ','ㅆㅇㅈㅉㅊㅋㅌㅍㅎ']},
+    {y:391,rows:['ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘ','ㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢ','ㅣ']},
+    {y:727,rows:['1234567890','!?@#$%&*()','+=/€©®']}
+  ];
+  var P=86.16, SX=970, FX=40; /* 오른쪽 패널·왼쪽 패널의 x 시작점 */
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  document.fonts.load("500 100px FreesentationSpec","ㄱ1").then(function(){
+    if(!document.fonts.check("500 100px FreesentationSpec","ㄱ")) return;
+    var ctx=document.createElement('canvas').getContext('2d');
+    function m(ch,size){ctx.font="500 "+size+"px FreesentationSpec";ctx.textAlign='center';return ctx.measureText(ch)}
+    /* 왼쪽 패널 */
+    el('rect',{x:FX,y:Y0,width:910,height:1080,rx:10,fill:'#f9f9f9'},svg);
+    var bx=FX+156, by=Y0+240.52, bs=597.06;
+    el('rect',{x:bx,y:by,width:bs,height:bs,fill:'#f7f7f7',stroke:'#b4b4b4','stroke-width':1.5589},svg);
+    var dash={stroke:'#a1a1a1','stroke-width':4.6767,'stroke-dasharray':'9.3533 9.3533'};
+    el('line',Object.assign({x1:FX+453.75,y1:by,x2:FX+453.75,y2:by+bs},dash),svg);
+    el('line',Object.assign({x1:bx,y1:Y0+538.27,x2:bx+bs,y2:Y0+538.27},dash),svg);
+    /* ㄱ의 잉크가 Figma의 위치(가로 중심 449.02, 아래 698.4)에 오도록 기준점을 역산 → 같은 기준점을 모든 글자가 공유 */
+    var g=m(DEF,FS), inkCx=(g.actualBoundingBoxRight-g.actualBoundingBoxLeft)/2;
+    var ax=FX+449.02-inkCx, base=Y0+698.4-g.actualBoundingBoxDescent;
+    var big=el('text',{'class':'big',x:ax,y:base,'font-size':FS},svg); big.textContent=DEF;
+    /* 오른쪽 칸 */
+    var cells={}, grid=el('g',{},svg);
+    GRID.forEach(function(sec){sec.rows.forEach(function(row,r){Array.from(row).forEach(function(ch,c){
+      var x=SX+24+c*P, y=Y0+sec.y+r*P;
+      var cg=el('g',{'class':'cell'},grid);
+      el('rect',{x:x+.5,y:y+.5,width:P-1,height:P-1},cg);
+      var mm=m(ch,45), t=el('text',{x:x+P/2,y:y+P/2+(mm.actualBoundingBoxAscent-mm.actualBoundingBoxDescent)/2,'font-size':45,'text-anchor':'middle'},cg);
+      t.textContent=ch; cells[ch]=cg;
+      cg.addEventListener('pointerenter',function(){set(ch)});
+      cg.addEventListener('pointerdown',function(){set(ch)});
+    })})});
+    var cur=null;
+    function set(ch){
+      if(cur===ch) return;
+      if(cur) cells[cur].classList.remove('on');
+      cur=ch; cells[ch].classList.add('on');
+      big.textContent=ch; big.classList.remove('pop'); void big.getBoundingClientRect(); big.classList.add('pop');
+    }
+    grid.addEventListener('pointerleave',function(){set(DEF)});
+    cur=null; set(DEF); big.classList.remove('pop');
+    svg.classList.add('is-ready');
+  });
+})();
+</script>
 <script>
 (function(){var vs=[].slice.call(document.querySelectorAll('video'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.15});
