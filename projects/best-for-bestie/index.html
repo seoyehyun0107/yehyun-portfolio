@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEST FOR BESTIE — Ye Hyun Seo</title>
+<meta name="description" content="Cesar 브랜드 캠페인 BEST FOR BESTIE — 웨스티 캐릭터, 패키지, 포스터, SNS, 웹·앱, 팝업 스토어.">
+<meta name="claude:search" content="A long-scroll portfolio project page for BEST FOR BESTIE, a Cesar dog-food brand campaign with a playful Westie character: logo motion, delivery box, character poses, typography and colour, packaging, posters, social media, web and app, and a pop-up store. Sky blue, cream and brown palette. The Figma showcase frame is shown as-is with its motion and video playing.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+html,body{margin:0;background:#fff}
+:root{--u:calc(100vw / 1920);--ease-out:cubic-bezier(.22,1,.36,1)}
+/* 헤더 — 메인·다른 프로젝트와 같은 모양 */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(100*var(--u));mix-blend-mode:difference;color:#fff;
+  font-family:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:calc(18*var(--u));line-height:1.55;transition:transform .5s var(--ease-out)}
+.site-header.is-hidden{transform:translateY(-110%)}
+.site-header a{color:inherit;text-decoration:none}
+.site-header ul{list-style:none;margin:0;padding:0}
+.hd-logo{position:absolute;left:calc(32*var(--u));top:calc(33*var(--u));width:calc(108*var(--u));height:calc(54*var(--u))}
+.hd-logo img{width:100%;height:100%;display:block}
+.hd-nav{position:absolute;left:calc(340*var(--u));top:calc(31*var(--u));display:flex;flex-direction:column;line-height:calc(28*var(--u))}
+.header-contact{position:absolute;left:calc(966*var(--u));top:calc(35*var(--u));line-height:calc(27*var(--u))}
+.header-contact li{display:flex;gap:calc(8*var(--u))}
+.link-roll{display:inline-block;overflow:hidden;vertical-align:top}
+.link-roll span{display:inline-block;position:relative;transition:transform .45s var(--ease-out)}
+.link-roll span::after{content:attr(data-text);position:absolute;left:0;top:100%}
+.link-roll:hover span{transform:translateY(-100%)}
+.case-foot{display:flex;justify-content:space-between;align-items:center;padding:calc(80*var(--u)) calc(32*var(--u));
+  background:#0B0B0B;color:#F2EFE6;font-family:'Wanted Sans Variable','Wanted Sans',sans-serif;font-size:calc(18*var(--u));
+  -webkit-font-smoothing:antialiased}
+.case-foot a{color:inherit;text-decoration:none}
+@media (max-width:900px){
+  .site-header{font-size:15px;height:100px}
+  .header-contact{display:none}
+  .hd-nav{left:80px;top:30px;line-height:24px}
+  .hd-logo{left:20px;top:31px;width:52px;height:26px}
+  .case-foot{padding:48px 20px;font-size:15px}
+}
+
+/* 피그마 쇼잉 프레임 (1920 기준) — 섹션 이미지를 그대로 쌓고, 영상 자리는 그 위에 겹쳐 재생 */
+.case{max-width:1920px;margin:0 auto}
+.sec{position:relative;line-height:0}
+.sec>img{display:block;width:100%;height:auto}
+.hero{aspect-ratio:1920/1208;overflow:hidden;background:#e9e9e9}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* 영상 칸: left/top/width/height 는 섹션 안 좌표(px)를 섹션 크기로 나눈 % */
+.clip{position:absolute;overflow:hidden;border-radius:calc(10 * min(100vw, 1920px) / 1920)}
+.clip video{position:absolute;display:block;width:100%;height:100%;object-fit:cover}
+.clip video,.hero video{opacity:0;transition:opacity .4s ease}
+.clip video.is-on,.hero video.is-on{opacity:1}
+.clip img.poster,.hero img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero img.poster{object-position:50% 100%}
+.ext{position:absolute;display:block}
+.glyphs{position:absolute}
+.glyphs img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease-in-out}
+.glyphs img.is-on{opacity:1}
+</style>
+<link rel="stylesheet" href="../../css/project-back.css">
+</head>
+<body>
+<header class="site-header" data-header>
+  <a class="hd-logo" href="../../" aria-label="홈으로"><img src="../../assets/yh-dots.svg" alt="YH"></a>
+  <nav class="hd-nav">
+    <a href="../../#projects" class="link-roll"><span data-text="Projects">Projects</span></a>
+    <a href="../../#about" class="link-roll"><span data-text="About">About</span></a>
+    <a href="../../archive/" class="link-roll"><span data-text="Archive">Archive</span></a>
+  </nav>
+  <ul class="header-contact">
+    <li><span>E</span><a href="mailto:yehyun0107@naver.com" class="link-roll"><span data-text="yehyun0107@naver.com">yehyun0107@naver.com</span></a></li>
+    <li><span>L</span><a href="https://www.linkedin.com/in/%EC%98%88%ED%98%84-%EC%84%9C-749b79430/" target="_blank" rel="noopener" class="link-roll"><span data-text="Linkedin">Linkedin</span></a></li>
+  </ul>
+</header>
+<a class="project-back" href="../../#projects" aria-label="프로젝트 목록으로 돌아가기">← Back</a>
+
+<main class="case">
+  <!-- 23 · 로고 모션 (피그마 키프레임 3.4초 반복) -->
+  <section class="sec">
+    <img src="img/s01.webp" width="3840" height="2280" alt="BEST FOR BESTIE 로고 모션" decoding="async">
+    <div class="clip" style="left:calc(40/1920*100%);top:calc(30/1140*100%);width:calc(1840/1920*100%);height:calc(1080/1140*100%)">
+      <video data-src="media/hero.mp4" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+  <section class="sec"><img src="img/s02.webp" width="3840" height="576" alt="Experience Design · Brand Campaign — BEST FOR BESTIE" decoding="async"></section>
+  <section class="sec"><img src="img/s03.webp" width="3840" height="1552" alt="프로젝트 개요 — Brand, Category, Scope, Design outputs, Project period, Campaign theme" decoding="async"></section>
+  <section class="sec"><img src="img/s04.webp" width="3840" height="888" alt="Campaign Concept" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s05.webp" width="3840" height="4866" alt="배송 박스 캠페인 — 선물 상자, 뚜껑 스티커, 브랜드 테이프" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s06.webp" width="3840" height="888" alt="Westie Character" loading="lazy" decoding="async"></section>
+  <!-- 24 · 꼬리 흔드는 웨스티 (피그마 키프레임 3.4초 반복) -->
+  <section class="sec">
+    <img src="img/s07.webp" width="3840" height="2280" alt="웨스티 캐릭터 여섯 가지 포즈" loading="lazy" decoding="async">
+    <div class="clip" style="left:calc(40/1920*100%);top:calc(30/1140*100%);width:calc(1840/1920*100%);height:calc(1080/1140*100%)">
+      <video data-src="media/tails.mp4" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+  <section class="sec"><img src="img/s08.webp" width="3840" height="888" alt="Color & Typography" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s09.webp" width="3840" height="2280" alt="캠페인 타이포그래피와 컬러" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s10.webp" width="3840" height="888" alt="Packaging & Goods" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s11.webp" width="3840" height="2280" alt="사료 패키지 라인업" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s12.webp" width="3840" height="2280" alt="스탬프 카드와 쇼핑백" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s13.webp" width="3840" height="2280" alt="제품 패키지 정면" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s14.webp" width="3840" height="2280" alt="패키지 뒷면과 아이콘" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s15.webp" width="3840" height="888" alt="Poster Series" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s16.webp" width="3840" height="2280" alt="포스터 시리즈 거리 목업" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s17.webp" width="3840" height="888" alt="Social Media" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s18.webp" width="3840" height="2280" alt="인스타그램 피드" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s19.webp" width="3840" height="2280" alt="인스타그램 프로필과 그리드" loading="lazy" decoding="async"></section>
+  <!-- 119 · 인스타 스토리 3 (영상) -->
+  <section class="sec">
+    <img src="img/s20.webp" width="3840" height="2280" alt="인스타그램 스토리" loading="lazy" decoding="async">
+    <div class="clip" style="left:calc(1249/1920*100%);top:calc(141/1140*100%);width:calc(418/1920*100%);height:calc(857/1140*100%);border-radius:calc(53 * min(100vw, 1920px) / 1920)">
+      <video data-src="media/story.mp4" poster="img/poster-story.jpg" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+  <section class="sec"><img src="img/s21.webp" width="3840" height="888" alt="Web & App" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s22.webp" width="3840" height="2280" alt="웹사이트 노트북 목업" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s23.webp" width="3840" height="4466" alt="웹·모바일 화면" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s24.webp" width="3840" height="888" alt="Pop-up Store" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s25.webp" width="3840" height="2280" alt="팝업 스토어 외관" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s26.webp" width="3840" height="2280" alt="팝업 스토어 진열과 간판" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s27.webp" width="3840" height="784" alt="BEST FOR BESTIE 크레딧" loading="lazy" decoding="async"></section>
+</main>
+
+<footer class="case-foot">
+  <a href="../../#projects" class="link-roll"><span data-text="← All projects">← All projects</span></a>
+  <span>BEST FOR BESTIE · 2026</span>
+</footer>
+
+<script>
+/* 영상: 화면에 들어올 때 불러와 재생, 벗어나면 멈춤. 움직임 줄이기 설정이면 첫 프레임만 */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var vs=[].slice.call(document.querySelectorAll('.case video'));
+  vs.forEach(function(v){
+    v.addEventListener('playing',function(){v.classList.add('is-on')});
+    v.addEventListener('loadeddata',function(){ if(reduce.matches) v.classList.add('is-on') });
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target;
+    if(e.isIntersecting){
+      if(v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto'}
+      if(!reduce.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    } else v.pause();
+  })},{rootMargin:'200px 0px',threshold:0.01});
+  vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+<script>
+(()=>{const h=document.querySelector("[data-header]");let last=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("is-hidden",y>last&&y>200);last=y},{passive:true});})();
+</script>
+</body></html>
