@@ -50,6 +50,9 @@ html,body{margin:0;background:#fff}
 .clip img.poster,.hero img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero img.poster{object-position:50% 100%}
 .ext{position:absolute;display:block}
+.glyphs{position:absolute}
+.glyphs img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease-in-out}
+.glyphs img.is-on{opacity:1}
 </style>
 <link rel="stylesheet" href="../../css/project-back.css">
 </head>
@@ -83,7 +86,26 @@ html,body{margin:0;background:#fff}
   </section>
   <section class="sec"><img src="img/s02.webp" width="3840" height="1552" alt="전시 개요 — Exhibition, Category, Scope, My role, Project period, Exhibition dates" decoding="async"></section>
   <section class="sec"><img src="img/s03.webp" width="3840" height="888" alt="Key Visual Typography" loading="lazy" decoding="async"></section>
-  <section class="sec"><img src="img/s04.webp" width="3840" height="2280" alt="키비주얼 타이포그래피 초기 글자 패턴 연구 — 몰입·발견" loading="lazy" decoding="async"></section>
+  <!-- 21 · 키비주얼 타이포그래피 — 오른쪽 글자는 피그마처럼 1초마다 디졸브로 바뀜 (14종) -->
+  <section class="sec">
+    <img src="img/s04.webp" width="3840" height="2280" alt="키비주얼 타이포그래피 초기 글자 패턴 연구 — 몰입·발견" loading="lazy" decoding="async">
+    <div class="glyphs" data-glyphs aria-hidden="true" style="left:calc(1150/1920*100%);top:calc(310/1140*100%);width:calc(550/1920*100%);height:calc(520/1140*100%)">
+      <img src="img/glyph/g01.webp" alt="" decoding="async" class="is-on">
+      <img src="img/glyph/g02.webp" alt="" decoding="async">
+      <img src="img/glyph/g03.webp" alt="" decoding="async">
+      <img src="img/glyph/g04.webp" alt="" decoding="async">
+      <img src="img/glyph/g05.webp" alt="" decoding="async">
+      <img src="img/glyph/g06.webp" alt="" decoding="async">
+      <img src="img/glyph/g07.webp" alt="" decoding="async">
+      <img src="img/glyph/g08.webp" alt="" decoding="async">
+      <img src="img/glyph/g09.webp" alt="" decoding="async">
+      <img src="img/glyph/g10.webp" alt="" decoding="async">
+      <img src="img/glyph/g11.webp" alt="" decoding="async">
+      <img src="img/glyph/g12.webp" alt="" decoding="async">
+      <img src="img/glyph/g13.webp" alt="" decoding="async">
+      <img src="img/glyph/g14.webp" alt="" decoding="async">
+    </div>
+  </section>
   <section class="sec"><img src="img/s05.webp" width="3840" height="888" alt="The Immersion Symbol" loading="lazy" decoding="async"></section>
 
   <!-- 22 · 몰입 심볼 (왼쪽 영상) -->
@@ -149,6 +171,18 @@ html,body{margin:0;background:#fff}
     } else v.pause();
   })},{rootMargin:'200px 0px',threshold:0.01});
   vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+<script>
+/* 글자 쇼케이스: 피그마 프로토타입과 같은 타이밍 — 1초 머문 뒤 0.3초 디졸브, 14종 반복. 화면에 보일 때만 */
+(function(){
+  var box=document.querySelector('[data-glyphs]'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('img')), i=0, t=null;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function step(){ imgs[i].classList.remove('is-on'); i=(i+1)%imgs.length; imgs[i].classList.add('is-on'); }
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){ if(!t) t=setInterval(step,1300); } else { clearInterval(t); t=null; }
+  })},{threshold:0.1}).observe(box);
 })();
 </script>
 <script>
