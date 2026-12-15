@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LET’S SYNC! — Ye Hyun Seo</title>
+<meta name="description" content="2026 계원예술대학교 디지털미디어디자인과 졸업전시 LET’S SYNC! 전시 브랜딩.">
+<meta name="claude:search" content="A long-scroll portfolio project page for LET'S SYNC!, the 2026 graduation exhibition identity: key visual typography, the immersion symbol, mobile exhibition website, receipt photo frame, social content and exhibition graphics. The Figma showcase frame is shown as-is, with its image areas playing looping videos. White layout with magenta accents.">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+html,body{margin:0;background:#fff}
+:root{--u:calc(100vw / 1920);--ease-out:cubic-bezier(.22,1,.36,1)}
+/* 헤더 — 메인·다른 프로젝트와 같은 모양 */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;height:calc(100*var(--u));mix-blend-mode:difference;color:#fff;
+  font-family:'Wanted Sans Variable','Wanted Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  font-size:calc(18*var(--u));line-height:1.55;transition:transform .5s var(--ease-out)}
+.site-header.is-hidden{transform:translateY(-110%)}
+.site-header a{color:inherit;text-decoration:none}
+.site-header ul{list-style:none;margin:0;padding:0}
+.hd-logo{position:absolute;left:calc(32*var(--u));top:calc(33*var(--u));width:calc(108*var(--u));height:calc(54*var(--u))}
+.hd-logo img{width:100%;height:100%;display:block}
+.hd-nav{position:absolute;left:calc(340*var(--u));top:calc(31*var(--u));display:flex;flex-direction:column;line-height:calc(28*var(--u))}
+.header-contact{position:absolute;left:calc(966*var(--u));top:calc(35*var(--u));line-height:calc(27*var(--u))}
+.header-contact li{display:flex;gap:calc(8*var(--u))}
+.link-roll{display:inline-block;overflow:hidden;vertical-align:top}
+.link-roll span{display:inline-block;position:relative;transition:transform .45s var(--ease-out)}
+.link-roll span::after{content:attr(data-text);position:absolute;left:0;top:100%}
+.link-roll:hover span{transform:translateY(-100%)}
+.case-foot{display:flex;justify-content:space-between;align-items:center;padding:calc(80*var(--u)) calc(32*var(--u));
+  background:#0B0B0B;color:#F2EFE6;font-family:'Wanted Sans Variable','Wanted Sans',sans-serif;font-size:calc(18*var(--u));
+  -webkit-font-smoothing:antialiased}
+.case-foot a{color:inherit;text-decoration:none}
+@media (max-width:900px){
+  .site-header{font-size:15px;height:100px}
+  .header-contact{display:none}
+  .hd-nav{left:80px;top:30px;line-height:24px}
+  .hd-logo{left:20px;top:31px;width:52px;height:26px}
+  .case-foot{padding:48px 20px;font-size:15px}
+}
+
+/* 피그마 쇼잉 프레임 (1920 기준) — 섹션 이미지를 그대로 쌓고, 영상 자리는 그 위에 겹쳐 재생 */
+.case{max-width:1920px;margin:0 auto}
+.sec{position:relative;line-height:0}
+.sec>img{display:block;width:100%;height:auto}
+.hero{aspect-ratio:1920/1208;overflow:hidden;background:#e9e9e9}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+/* 영상 칸: left/top/width/height 는 섹션 안 좌표(px)를 섹션 크기로 나눈 % */
+.clip{position:absolute;overflow:hidden;border-radius:calc(10 * min(100vw, 1920px) / 1920)}
+.clip video{position:absolute;display:block;width:100%;height:100%;object-fit:cover}
+.clip video,.hero video{opacity:0;transition:opacity .4s ease}
+.clip video.is-on,.hero video.is-on{opacity:1}
+.clip img.poster,.hero img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero img.poster{object-position:50% 100%}
+.ext{position:absolute;display:block}
+</style>
+<link rel="stylesheet" href="../../css/project-back.css">
+</head>
+<body>
+<header class="site-header" data-header>
+  <a class="hd-logo" href="../../" aria-label="홈으로"><img src="../../assets/yh-dots.svg" alt="YH"></a>
+  <nav class="hd-nav">
+    <a href="../../#projects" class="link-roll"><span data-text="Projects">Projects</span></a>
+    <a href="../../#about" class="link-roll"><span data-text="About">About</span></a>
+    <a href="../../archive/" class="link-roll"><span data-text="Archive">Archive</span></a>
+  </nav>
+  <ul class="header-contact">
+    <li><span>E</span><a href="mailto:yehyun0107@naver.com" class="link-roll"><span data-text="yehyun0107@naver.com">yehyun0107@naver.com</span></a></li>
+    <li><span>L</span><a href="https://www.linkedin.com/in/%EC%98%88%ED%98%84-%EC%84%9C-749b79430/" target="_blank" rel="noopener" class="link-roll"><span data-text="Linkedin">Linkedin</span></a></li>
+  </ul>
+</header>
+<a class="project-back" href="../../#projects" aria-label="프로젝트 목록으로 돌아가기">← Back</a>
+
+<main class="case">
+  <!-- 히어로 (1920×1208) -->
+  <section class="sec hero" aria-label="LET’S SYNC! 전시 웹사이트 목업">
+    <img class="poster" src="img/poster-hero.jpg" alt="" decoding="async">
+    <video src="media/hero.mp4" poster="img/poster-hero.jpg" muted loop playsinline autoplay preload="auto"></video>
+  </section>
+
+  <!-- 타이틀 · 링크 아이콘은 전시 웹사이트로 -->
+  <section class="sec">
+    <img src="img/s01.webp" width="3840" height="576" alt="Exhibition Branding · Team Project — LET’S SYNC!" decoding="async">
+    <a class="ext" href="https://uoojin.github.io/Capstone_B/" target="_blank" rel="noopener" aria-label="LET’S SYNC! 전시 웹사이트 열기"
+       style="left:calc(480/1920*100%);top:calc(140/288*100%);width:calc(46/1920*100%);height:calc(50/288*100%)"></a>
+  </section>
+  <section class="sec"><img src="img/s02.webp" width="3840" height="1552" alt="전시 개요 — Exhibition, Category, Scope, My role, Project period, Exhibition dates" decoding="async"></section>
+  <section class="sec"><img src="img/s03.webp" width="3840" height="888" alt="Key Visual Typography" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s04.webp" width="3840" height="2280" alt="키비주얼 타이포그래피 초기 글자 패턴 연구 — 몰입·발견" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s05.webp" width="3840" height="888" alt="The Immersion Symbol" loading="lazy" decoding="async"></section>
+
+  <!-- 22 · 몰입 심볼 (왼쪽 영상) -->
+  <section class="sec">
+    <img src="img/s06.webp" width="3840" height="2280" alt="몰입 심볼 모션과 스티커 목업" loading="lazy" decoding="async">
+    <div class="clip" style="left:calc(40/1920*100%);top:calc(30/1140*100%);width:calc(910/1920*100%);height:calc(1080/1140*100%)">
+      <!-- 피그마 CROP 그대로: 보이는 영역 x 1.49–98.5%, y 2.63–97.3% -->
+      <video data-src="media/symbol.mp4" muted loop playsinline preload="none"
+        style="object-fit:fill;width:103.0802%;height:105.6264%;left:-1.5329%;top:-2.7799%"></video>
+    </div>
+  </section>
+
+  <section class="sec"><img src="img/s07.webp" width="3840" height="592" alt="Mobile Exhibition Website" loading="lazy" decoding="async"></section>
+
+  <!-- 23 · 모바일 웹사이트 (전체 영상) -->
+  <section class="sec">
+    <img src="img/s08.webp" width="3840" height="2280" alt="모바일 전시 웹사이트 목업" loading="lazy" decoding="async">
+    <div class="clip" style="left:calc(40/1920*100%);top:calc(30/1140*100%);width:calc(1840/1920*100%);height:calc(1080/1140*100%)">
+      <video data-src="media/mobile.mp4" poster="img/poster-mobile.jpg" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+
+  <section class="sec"><img src="img/s09.webp" width="3840" height="2280" alt="모바일 웹사이트 화면 — 메인, 학생 목록, 프로젝트 상세" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s10.webp" width="3840" height="688" alt="A Photo with Room for a Story" loading="lazy" decoding="async"></section>
+
+  <!-- 30 · 영수증 사진 프레임 (영상 2개) -->
+  <section class="sec">
+    <img src="img/s11.webp" width="3840" height="2280" alt="영수증 사진 프레임과 출력 장면" loading="lazy" decoding="async">
+    <div class="clip" style="left:calc(40/1920*100%);top:calc(30/1140*100%);width:calc(910/1920*100%);height:calc(1080/1140*100%)">
+      <video data-src="media/receipt-frame.mp4" poster="img/poster-receipt-frame.jpg" muted loop playsinline preload="none"></video>
+    </div>
+    <div class="clip" style="left:calc(970/1920*100%);top:calc(30/1140*100%);width:calc(910/1920*100%);height:calc(1080/1140*100%)">
+      <video data-src="media/receipt-print.mp4" poster="img/poster-receipt-print.jpg" muted loop playsinline preload="none"></video>
+    </div>
+  </section>
+
+  <section class="sec"><img src="img/s12.webp" width="3840" height="888" alt="Social Content" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s13.webp" width="3840" height="2280" alt="SNS 콘텐츠 — 인터뷰, 전시 배치도, 캠퍼스맵, 오시는 길" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s14.webp" width="3840" height="840" alt="Exhibition Graphics" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s15.webp" width="3840" height="2280" alt="STAFF 명찰" loading="lazy" decoding="async"></section>
+  <section class="sec"><img src="img/s16.webp" width="3840" height="2280" alt="전시 부스 목업 — 포스터, 스티커, 굿즈" loading="lazy" decoding="async"></section>
+</main>
+
+<footer class="case-foot">
+  <a href="../../#projects" class="link-roll"><span data-text="← All projects">← All projects</span></a>
+  <span>LET’S SYNC! · 2026</span>
+</footer>
+
+<script>
+/* 영상: 화면에 들어올 때 불러와 재생, 벗어나면 멈춤. 움직임 줄이기 설정이면 첫 프레임만 */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var vs=[].slice.call(document.querySelectorAll('.case video'));
+  vs.forEach(function(v){
+    v.addEventListener('playing',function(){v.classList.add('is-on')});
+    v.addEventListener('loadeddata',function(){ if(reduce.matches) v.classList.add('is-on') });
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target;
+    if(e.isIntersecting){
+      if(v.dataset.src&&!v.getAttribute('src')){v.src=v.dataset.src;v.preload='auto'}
+      if(!reduce.matches){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+    } else v.pause();
+  })},{rootMargin:'200px 0px',threshold:0.01});
+  vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+<script>
+(()=>{const h=document.querySelector("[data-header]");let last=scrollY;
+addEventListener("scroll",()=>{const y=scrollY;h.classList.toggle("is-hidden",y>last&&y>200);last=y},{passive:true});})();
+</script>
+</body></html>
