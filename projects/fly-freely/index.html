@@ -561,6 +561,16 @@
     var g=m(DEF,FS), inkCx=(g.actualBoundingBoxRight-g.actualBoundingBoxLeft)/2;
     var ax=FX+449.02-inkCx, base=Y0+698.4-g.actualBoundingBoxDescent;
     var big=el('text',{'class':'big',x:ax,y:base,'font-size':FS},svg); big.textContent=DEF;
+    /* 넓거나 높은 글자는 가이드 박스 안(여백 8%)에 들어오게 줄여서 가운데 놓기 */
+    var LIM=bs*0.84, BCX=bx+bs/2, BCY=by+bs/2;
+    function fit(ch){
+      var g=m(ch,FS), L=g.actualBoundingBoxLeft, R=g.actualBoundingBoxRight, A=g.actualBoundingBoxAscent, D=g.actualBoundingBoxDescent;
+      var s=Math.min(1, LIM/(L+R), LIM/(A+D));
+      if(s>=1){ big.setAttribute('font-size',FS); big.setAttribute('x',ax); big.setAttribute('y',base); return; }
+      big.setAttribute('font-size',FS*s);
+      big.setAttribute('x',BCX-(R-L)/2*s);
+      big.setAttribute('y',BCY+(A-D)/2*s);
+    }
     /* 오른쪽 칸 */
     var cells={}, grid=el('g',{},svg);
     GRID.forEach(function(sec){sec.rows.forEach(function(row,r){Array.from(row).forEach(function(ch,c){
@@ -577,7 +587,7 @@
       if(cur===ch) return;
       if(cur) cells[cur].classList.remove('on');
       cur=ch; cells[ch].classList.add('on');
-      big.textContent=ch; big.classList.remove('pop'); void big.getBoundingClientRect(); big.classList.add('pop');
+      big.textContent=ch; fit(ch); big.classList.remove('pop'); void big.getBoundingClientRect(); big.classList.add('pop');
     }
     grid.addEventListener('pointerleave',function(){set(DEF)});
     cur=null; set(DEF); big.classList.remove('pop');
