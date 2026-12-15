@@ -345,19 +345,39 @@
 <script>
 (() => {
   const reel = document.querySelector('.hero-reel');
+  /* 아래 프로젝트 카드의 미리보기 사진을 카드 순서대로 모두 재생 */
+  const srcs = [...new Set([...document.querySelectorAll('.card .card-media > .preview-frame')].map(img => img.getAttribute('src')))];
+  if (srcs.length) {
+    reel.replaceChildren(...srcs.map((src, i) => {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      img.dataset.src = src;
+      if (i < 2) img.src = src;
+      if (i === 0) img.className = 'is-current';
+      return img;
+    }));
+  }
   const frames = [...reel.children];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0, timer, visible = false;
+
+  function load(index) {
+    const img = frames[index % frames.length];
+    if (img && !img.getAttribute('src') && img.dataset.src) img.src = img.dataset.src;
+  }
 
   function show(index) {
     frames[current].classList.remove('is-current');
     current = index;
     frames[current].classList.add('is-current');
+    load(current + 1);
   }
 
   function advance() {
     const index = (current + 1) % frames.length;
-    show(index);
+    load(index);
+    if (frames[index].complete && frames[index].naturalWidth) show(index);
     timer = setTimeout(advance, 1050);
   }
 
