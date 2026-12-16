@@ -37,13 +37,13 @@ html,body{margin:0;background:#fff}
 }
 
 /* 피그마 쇼잉 프레임 (1920 기준) — 섹션 이미지를 그대로 쌓고, 영상 자리는 그 위에 겹쳐 재생 */
-.case{max-width:1920px;margin:0 auto}
+.case{margin:0}
 .sec{position:relative;line-height:0}
 .sec>img{display:block;width:100%;height:auto}
 .hero{aspect-ratio:1920/1208;overflow:hidden;background:#e9e9e9}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 /* 영상 칸: left/top/width/height 는 섹션 안 좌표(px)를 섹션 크기로 나눈 % */
-.clip{position:absolute;overflow:hidden;border-radius:calc(10 * min(100vw, 1920px) / 1920)}
+.clip{position:absolute;overflow:hidden;border-radius:calc(10*var(--u))}
 .clip video{position:absolute;display:block;width:100%;height:100%;object-fit:cover}
 .clip video,.hero video{opacity:0;transition:opacity .4s ease}
 .clip video.is-on,.hero video.is-on{opacity:1}
@@ -106,13 +106,13 @@ html,body{margin:0;background:#fff}
   <!-- 119 · 인스타 스토리 릴스 3개 (영상) -->
   <section class="sec">
     <img src="img/s20.webp" width="3840" height="2280" alt="인스타그램 스토리" loading="lazy" decoding="async">
-    <div class="clip" style="left:calc(254/1920*100%);top:calc(141/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53 * min(100vw, 1920px) / 1920)">
+    <div class="clip" style="left:calc(254/1920*100%);top:calc(141/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53*var(--u))">
       <video data-src="media/story1.mp4" poster="img/poster-story1.jpg" muted loop playsinline preload="none"></video>
     </div>
-    <div class="clip" style="left:calc(751.57/1920*100%);top:calc(141/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53 * min(100vw, 1920px) / 1920)">
+    <div class="clip" style="left:calc(751.57/1920*100%);top:calc(141/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53*var(--u))">
       <video data-src="media/story2.mp4" poster="img/poster-story2.jpg" muted loop playsinline preload="none"></video>
     </div>
-    <div class="clip" style="left:calc(1249.14/1920*100%);top:calc(140.1/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53 * min(100vw, 1920px) / 1920)">
+    <div class="clip" style="left:calc(1249.14/1920*100%);top:calc(140.1/1140*100%);width:calc(417.57/1920*100%);height:calc(856.92/1140*100%);border-radius:calc(53*var(--u))">
       <video data-src="media/story3.mp4" poster="img/poster-story3.jpg" muted loop playsinline preload="none"></video>
     </div>
   </section>
