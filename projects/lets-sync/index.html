@@ -37,13 +37,13 @@ html,body{margin:0;background:#fff}
 }
 
 /* 피그마 쇼잉 프레임 (1920 기준) — 섹션 이미지를 그대로 쌓고, 영상 자리는 그 위에 겹쳐 재생 */
-.case{max-width:1920px;margin:0 auto}
+.case{margin:0}
 .sec{position:relative;line-height:0}
 .sec>img{display:block;width:100%;height:auto}
 .hero{aspect-ratio:1920/1208;overflow:hidden;background:#e9e9e9}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 /* 영상 칸: left/top/width/height 는 섹션 안 좌표(px)를 섹션 크기로 나눈 % */
-.clip{position:absolute;overflow:hidden;border-radius:calc(10 * min(100vw, 1920px) / 1920)}
+.clip{position:absolute;overflow:hidden;border-radius:calc(10*var(--u))}
 .clip video{position:absolute;display:block;width:100%;height:100%;object-fit:cover}
 .clip video,.hero video{opacity:0;transition:opacity .4s ease}
 .clip video.is-on,.hero video.is-on{opacity:1}
